@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "CopyJob",
+    "displayName": "WFORG_Bronze_Org_Unit_Copy"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "7210463d-27d2-82cf-455c-da939020944d"
+  }
+}

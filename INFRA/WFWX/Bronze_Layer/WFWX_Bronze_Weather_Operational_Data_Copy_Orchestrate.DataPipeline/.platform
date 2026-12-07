@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "DataPipeline",
+    "displayName": "WFWX_Bronze_Weather_Operational_Data_Copy_Orchestrate"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "054c21e1-029f-9a53-46bf-49190790a866"
+  }
+}
