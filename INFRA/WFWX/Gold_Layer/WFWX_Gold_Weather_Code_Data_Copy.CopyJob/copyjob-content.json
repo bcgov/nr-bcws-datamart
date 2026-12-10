@@ -60,7 +60,116 @@
         },
         "enableStaging": true,
         "translator": {
-          "type": "TabularTranslator"
+          "type": "TabularTranslator",
+          "mappings": [
+            {
+              "source": {
+                "name": "DAILY_MEASUREMENT_TYPE_CODE",
+                "type": "String",
+                "physicalType": "string"
+              },
+              "destination": {
+                "name": "DAILY_MEASUREMENT_TYPE_CODE",
+                "physicalType": "varchar",
+                "length": "8000"
+              }
+            },
+            {
+              "source": {
+                "name": "DESCRIPTION",
+                "type": "String",
+                "physicalType": "string"
+              },
+              "destination": {
+                "name": "DESCRIPTION",
+                "physicalType": "varchar",
+                "length": "8000"
+              }
+            },
+            {
+              "source": {
+                "name": "DISPLAY_ORDER",
+                "type": "Int16",
+                "physicalType": "short"
+              },
+              "destination": {
+                "name": "DISPLAY_ORDER",
+                "physicalType": "smallint"
+              }
+            },
+            {
+              "source": {
+                "name": "EFFECTIVE_DATE",
+                "type": "DateTime",
+                "physicalType": "timestamp"
+              },
+              "destination": {
+                "name": "EFFECTIVE_DATE",
+                "physicalType": "datetime2",
+                "precision": 6
+              }
+            },
+            {
+              "source": {
+                "name": "EXPIRY_DATE",
+                "type": "DateTime",
+                "physicalType": "timestamp"
+              },
+              "destination": {
+                "name": "EXPIRY_DATE",
+                "physicalType": "datetime2",
+                "precision": 6
+              }
+            },
+            {
+              "source": {
+                "name": "CREATE_USER",
+                "type": "String",
+                "physicalType": "string"
+              },
+              "destination": {
+                "name": "CREATE_USER",
+                "physicalType": "varchar",
+                "length": "8000"
+              }
+            },
+            {
+              "source": {
+                "name": "CREATE_DATE",
+                "type": "DateTime",
+                "physicalType": "timestamp"
+              },
+              "destination": {
+                "name": "CREATE_DATE",
+                "physicalType": "datetime2",
+                "precision": 6
+              }
+            },
+            {
+              "source": {
+                "name": "UPDATE_USER",
+                "type": "String",
+                "physicalType": "string"
+              },
+              "destination": {
+                "name": "UPDATE_USER",
+                "physicalType": "varchar",
+                "length": "8000"
+              }
+            },
+            {
+              "source": {
+                "name": "UPDATE_DATE",
+                "type": "DateTime",
+                "physicalType": "timestamp"
+              },
+              "destination": {
+                "name": "UPDATE_DATE",
+                "physicalType": "datetime2",
+                "precision": 6
+              }
+            }
+          ]
         },
         "typeConversionSettings": {
           "typeConversion": {
@@ -100,7 +209,116 @@
         },
         "enableStaging": true,
         "translator": {
-          "type": "TabularTranslator"
+          "type": "TabularTranslator",
+          "mappings": [
+            {
+              "source": {
+                "name": "DATA_LOGGER_TYPE_CODE",
+                "type": "String",
+                "physicalType": "string"
+              },
+              "destination": {
+                "name": "DATA_LOGGER_TYPE_CODE",
+                "physicalType": "varchar",
+                "length": "8000"
+              }
+            },
+            {
+              "source": {
+                "name": "DESCRIPTION",
+                "type": "String",
+                "physicalType": "string"
+              },
+              "destination": {
+                "name": "DESCRIPTION",
+                "physicalType": "varchar",
+                "length": "8000"
+              }
+            },
+            {
+              "source": {
+                "name": "DISPLAY_ORDER",
+                "type": "Int16",
+                "physicalType": "short"
+              },
+              "destination": {
+                "name": "DISPLAY_ORDER",
+                "physicalType": "smallint"
+              }
+            },
+            {
+              "source": {
+                "name": "EFFECTIVE_DATE",
+                "type": "DateTime",
+                "physicalType": "timestamp"
+              },
+              "destination": {
+                "name": "EFFECTIVE_DATE",
+                "physicalType": "datetime2",
+                "precision": 6
+              }
+            },
+            {
+              "source": {
+                "name": "EXPIRY_DATE",
+                "type": "DateTime",
+                "physicalType": "timestamp"
+              },
+              "destination": {
+                "name": "EXPIRY_DATE",
+                "physicalType": "datetime2",
+                "precision": 6
+              }
+            },
+            {
+              "source": {
+                "name": "CREATE_USER",
+                "type": "String",
+                "physicalType": "string"
+              },
+              "destination": {
+                "name": "CREATE_USER",
+                "physicalType": "varchar",
+                "length": "8000"
+              }
+            },
+            {
+              "source": {
+                "name": "CREATE_DATE",
+                "type": "DateTime",
+                "physicalType": "timestamp"
+              },
+              "destination": {
+                "name": "CREATE_DATE",
+                "physicalType": "datetime2",
+                "precision": 6
+              }
+            },
+            {
+              "source": {
+                "name": "UPDATE_USER",
+                "type": "String",
+                "physicalType": "string"
+              },
+              "destination": {
+                "name": "UPDATE_USER",
+                "physicalType": "varchar",
+                "length": "8000"
+              }
+            },
+            {
+              "source": {
+                "name": "UPDATE_DATE",
+                "type": "DateTime",
+                "physicalType": "timestamp"
+              },
+              "destination": {
+                "name": "UPDATE_DATE",
+                "physicalType": "datetime2",
+                "precision": 6
+              }
+            }
+          ]
         },
         "typeConversionSettings": {
           "typeConversion": {
@@ -140,7 +358,116 @@
         },
         "enableStaging": true,
         "translator": {
-          "type": "TabularTranslator"
+          "type": "TabularTranslator",
+          "mappings": [
+            {
+              "source": {
+                "name": "DATA_SOURCE_CODE",
+                "type": "String",
+                "physicalType": "string"
+              },
+              "destination": {
+                "name": "DATA_SOURCE_CODE",
+                "physicalType": "varchar",
+                "length": "8000"
+              }
+            },
+            {
+              "source": {
+                "name": "DESCRIPTION",
+                "type": "String",
+                "physicalType": "string"
+              },
+              "destination": {
+                "name": "DESCRIPTION",
+                "physicalType": "varchar",
+                "length": "8000"
+              }
+            },
+            {
+              "source": {
+                "name": "DISPLAY_ORDER",
+                "type": "Int16",
+                "physicalType": "short"
+              },
+              "destination": {
+                "name": "DISPLAY_ORDER",
+                "physicalType": "smallint"
+              }
+            },
+            {
+              "source": {
+                "name": "EFFECTIVE_DATE",
+                "type": "DateTime",
+                "physicalType": "timestamp"
+              },
+              "destination": {
+                "name": "EFFECTIVE_DATE",
+                "physicalType": "datetime2",
+                "precision": 6
+              }
+            },
+            {
+              "source": {
+                "name": "EXPIRY_DATE",
+                "type": "DateTime",
+                "physicalType": "timestamp"
+              },
+              "destination": {
+                "name": "EXPIRY_DATE",
+                "physicalType": "datetime2",
+                "precision": 6
+              }
+            },
+            {
+              "source": {
+                "name": "CREATE_USER",
+                "type": "String",
+                "physicalType": "string"
+              },
+              "destination": {
+                "name": "CREATE_USER",
+                "physicalType": "varchar",
+                "length": "8000"
+              }
+            },
+            {
+              "source": {
+                "name": "CREATE_DATE",
+                "type": "DateTime",
+                "physicalType": "timestamp"
+              },
+              "destination": {
+                "name": "CREATE_DATE",
+                "physicalType": "datetime2",
+                "precision": 6
+              }
+            },
+            {
+              "source": {
+                "name": "UPDATE_USER",
+                "type": "String",
+                "physicalType": "string"
+              },
+              "destination": {
+                "name": "UPDATE_USER",
+                "physicalType": "varchar",
+                "length": "8000"
+              }
+            },
+            {
+              "source": {
+                "name": "UPDATE_DATE",
+                "type": "DateTime",
+                "physicalType": "timestamp"
+              },
+              "destination": {
+                "name": "UPDATE_DATE",
+                "physicalType": "datetime2",
+                "precision": 6
+              }
+            }
+          ]
         },
         "typeConversionSettings": {
           "typeConversion": {
@@ -180,7 +507,116 @@
         },
         "enableStaging": true,
         "translator": {
-          "type": "TabularTranslator"
+          "type": "TabularTranslator",
+          "mappings": [
+            {
+              "source": {
+                "name": "HOURLY_MEASUREMENT_TYPE_CODE",
+                "type": "String",
+                "physicalType": "string"
+              },
+              "destination": {
+                "name": "HOURLY_MEASUREMENT_TYPE_CODE",
+                "physicalType": "varchar",
+                "length": "8000"
+              }
+            },
+            {
+              "source": {
+                "name": "DESCRIPTION",
+                "type": "String",
+                "physicalType": "string"
+              },
+              "destination": {
+                "name": "DESCRIPTION",
+                "physicalType": "varchar",
+                "length": "8000"
+              }
+            },
+            {
+              "source": {
+                "name": "DISPLAY_ORDER",
+                "type": "Int16",
+                "physicalType": "short"
+              },
+              "destination": {
+                "name": "DISPLAY_ORDER",
+                "physicalType": "smallint"
+              }
+            },
+            {
+              "source": {
+                "name": "EFFECTIVE_DATE",
+                "type": "DateTime",
+                "physicalType": "timestamp"
+              },
+              "destination": {
+                "name": "EFFECTIVE_DATE",
+                "physicalType": "datetime2",
+                "precision": 6
+              }
+            },
+            {
+              "source": {
+                "name": "EXPIRY_DATE",
+                "type": "DateTime",
+                "physicalType": "timestamp"
+              },
+              "destination": {
+                "name": "EXPIRY_DATE",
+                "physicalType": "datetime2",
+                "precision": 6
+              }
+            },
+            {
+              "source": {
+                "name": "CREATE_USER",
+                "type": "String",
+                "physicalType": "string"
+              },
+              "destination": {
+                "name": "CREATE_USER",
+                "physicalType": "varchar",
+                "length": "8000"
+              }
+            },
+            {
+              "source": {
+                "name": "CREATE_DATE",
+                "type": "DateTime",
+                "physicalType": "timestamp"
+              },
+              "destination": {
+                "name": "CREATE_DATE",
+                "physicalType": "datetime2",
+                "precision": 6
+              }
+            },
+            {
+              "source": {
+                "name": "UPDATE_USER",
+                "type": "String",
+                "physicalType": "string"
+              },
+              "destination": {
+                "name": "UPDATE_USER",
+                "physicalType": "varchar",
+                "length": "8000"
+              }
+            },
+            {
+              "source": {
+                "name": "UPDATE_DATE",
+                "type": "DateTime",
+                "physicalType": "timestamp"
+              },
+              "destination": {
+                "name": "UPDATE_DATE",
+                "physicalType": "datetime2",
+                "precision": 6
+              }
+            }
+          ]
         },
         "typeConversionSettings": {
           "typeConversion": {
@@ -220,7 +656,116 @@
         },
         "enableStaging": true,
         "translator": {
-          "type": "TabularTranslator"
+          "type": "TabularTranslator",
+          "mappings": [
+            {
+              "source": {
+                "name": "INFLUENCING_ASPECT_CODE",
+                "type": "String",
+                "physicalType": "string"
+              },
+              "destination": {
+                "name": "INFLUENCING_ASPECT_CODE",
+                "physicalType": "varchar",
+                "length": "8000"
+              }
+            },
+            {
+              "source": {
+                "name": "DESCRIPTION",
+                "type": "String",
+                "physicalType": "string"
+              },
+              "destination": {
+                "name": "DESCRIPTION",
+                "physicalType": "varchar",
+                "length": "8000"
+              }
+            },
+            {
+              "source": {
+                "name": "DISPLAY_ORDER",
+                "type": "Int16",
+                "physicalType": "short"
+              },
+              "destination": {
+                "name": "DISPLAY_ORDER",
+                "physicalType": "smallint"
+              }
+            },
+            {
+              "source": {
+                "name": "EFFECTIVE_DATE",
+                "type": "DateTime",
+                "physicalType": "timestamp"
+              },
+              "destination": {
+                "name": "EFFECTIVE_DATE",
+                "physicalType": "datetime2",
+                "precision": 6
+              }
+            },
+            {
+              "source": {
+                "name": "EXPIRY_DATE",
+                "type": "DateTime",
+                "physicalType": "timestamp"
+              },
+              "destination": {
+                "name": "EXPIRY_DATE",
+                "physicalType": "datetime2",
+                "precision": 6
+              }
+            },
+            {
+              "source": {
+                "name": "CREATE_USER",
+                "type": "String",
+                "physicalType": "string"
+              },
+              "destination": {
+                "name": "CREATE_USER",
+                "physicalType": "varchar",
+                "length": "8000"
+              }
+            },
+            {
+              "source": {
+                "name": "CREATE_DATE",
+                "type": "DateTime",
+                "physicalType": "timestamp"
+              },
+              "destination": {
+                "name": "CREATE_DATE",
+                "physicalType": "datetime2",
+                "precision": 6
+              }
+            },
+            {
+              "source": {
+                "name": "UPDATE_USER",
+                "type": "String",
+                "physicalType": "string"
+              },
+              "destination": {
+                "name": "UPDATE_USER",
+                "physicalType": "varchar",
+                "length": "8000"
+              }
+            },
+            {
+              "source": {
+                "name": "UPDATE_DATE",
+                "type": "DateTime",
+                "physicalType": "timestamp"
+              },
+              "destination": {
+                "name": "UPDATE_DATE",
+                "physicalType": "datetime2",
+                "precision": 6
+              }
+            }
+          ]
         },
         "typeConversionSettings": {
           "typeConversion": {
@@ -260,7 +805,116 @@
         },
         "enableStaging": true,
         "translator": {
-          "type": "TabularTranslator"
+          "type": "TabularTranslator",
+          "mappings": [
+            {
+              "source": {
+                "name": "SITE_TYPE_CODE",
+                "type": "String",
+                "physicalType": "string"
+              },
+              "destination": {
+                "name": "SITE_TYPE_CODE",
+                "physicalType": "varchar",
+                "length": "8000"
+              }
+            },
+            {
+              "source": {
+                "name": "DESCRIPTION",
+                "type": "String",
+                "physicalType": "string"
+              },
+              "destination": {
+                "name": "DESCRIPTION",
+                "physicalType": "varchar",
+                "length": "8000"
+              }
+            },
+            {
+              "source": {
+                "name": "DISPLAY_ORDER",
+                "type": "Int16",
+                "physicalType": "short"
+              },
+              "destination": {
+                "name": "DISPLAY_ORDER",
+                "physicalType": "smallint"
+              }
+            },
+            {
+              "source": {
+                "name": "EFFECTIVE_DATE",
+                "type": "DateTime",
+                "physicalType": "timestamp"
+              },
+              "destination": {
+                "name": "EFFECTIVE_DATE",
+                "physicalType": "datetime2",
+                "precision": 6
+              }
+            },
+            {
+              "source": {
+                "name": "EXPIRY_DATE",
+                "type": "DateTime",
+                "physicalType": "timestamp"
+              },
+              "destination": {
+                "name": "EXPIRY_DATE",
+                "physicalType": "datetime2",
+                "precision": 6
+              }
+            },
+            {
+              "source": {
+                "name": "CREATE_USER",
+                "type": "String",
+                "physicalType": "string"
+              },
+              "destination": {
+                "name": "CREATE_USER",
+                "physicalType": "varchar",
+                "length": "8000"
+              }
+            },
+            {
+              "source": {
+                "name": "CREATE_DATE",
+                "type": "DateTime",
+                "physicalType": "timestamp"
+              },
+              "destination": {
+                "name": "CREATE_DATE",
+                "physicalType": "datetime2",
+                "precision": 6
+              }
+            },
+            {
+              "source": {
+                "name": "UPDATE_USER",
+                "type": "String",
+                "physicalType": "string"
+              },
+              "destination": {
+                "name": "UPDATE_USER",
+                "physicalType": "varchar",
+                "length": "8000"
+              }
+            },
+            {
+              "source": {
+                "name": "UPDATE_DATE",
+                "type": "DateTime",
+                "physicalType": "timestamp"
+              },
+              "destination": {
+                "name": "UPDATE_DATE",
+                "physicalType": "datetime2",
+                "precision": 6
+              }
+            }
+          ]
         },
         "typeConversionSettings": {
           "typeConversion": {
@@ -300,7 +954,116 @@
         },
         "enableStaging": true,
         "translator": {
-          "type": "TabularTranslator"
+          "type": "TabularTranslator",
+          "mappings": [
+            {
+              "source": {
+                "name": "STATION_ACCESS_TYPE_CODE",
+                "type": "String",
+                "physicalType": "string"
+              },
+              "destination": {
+                "name": "STATION_ACCESS_TYPE_CODE",
+                "physicalType": "varchar",
+                "length": "8000"
+              }
+            },
+            {
+              "source": {
+                "name": "DESCRIPTION",
+                "type": "String",
+                "physicalType": "string"
+              },
+              "destination": {
+                "name": "DESCRIPTION",
+                "physicalType": "varchar",
+                "length": "8000"
+              }
+            },
+            {
+              "source": {
+                "name": "DISPLAY_ORDER",
+                "type": "Int16",
+                "physicalType": "short"
+              },
+              "destination": {
+                "name": "DISPLAY_ORDER",
+                "physicalType": "smallint"
+              }
+            },
+            {
+              "source": {
+                "name": "EFFECTIVE_DATE",
+                "type": "DateTime",
+                "physicalType": "timestamp"
+              },
+              "destination": {
+                "name": "EFFECTIVE_DATE",
+                "physicalType": "datetime2",
+                "precision": 6
+              }
+            },
+            {
+              "source": {
+                "name": "EXPIRY_DATE",
+                "type": "DateTime",
+                "physicalType": "timestamp"
+              },
+              "destination": {
+                "name": "EXPIRY_DATE",
+                "physicalType": "datetime2",
+                "precision": 6
+              }
+            },
+            {
+              "source": {
+                "name": "CREATE_USER",
+                "type": "String",
+                "physicalType": "string"
+              },
+              "destination": {
+                "name": "CREATE_USER",
+                "physicalType": "varchar",
+                "length": "8000"
+              }
+            },
+            {
+              "source": {
+                "name": "CREATE_DATE",
+                "type": "DateTime",
+                "physicalType": "timestamp"
+              },
+              "destination": {
+                "name": "CREATE_DATE",
+                "physicalType": "datetime2",
+                "precision": 6
+              }
+            },
+            {
+              "source": {
+                "name": "UPDATE_USER",
+                "type": "String",
+                "physicalType": "string"
+              },
+              "destination": {
+                "name": "UPDATE_USER",
+                "physicalType": "varchar",
+                "length": "8000"
+              }
+            },
+            {
+              "source": {
+                "name": "UPDATE_DATE",
+                "type": "DateTime",
+                "physicalType": "timestamp"
+              },
+              "destination": {
+                "name": "UPDATE_DATE",
+                "physicalType": "datetime2",
+                "precision": 6
+              }
+            }
+          ]
         },
         "typeConversionSettings": {
           "typeConversion": {
@@ -340,7 +1103,116 @@
         },
         "enableStaging": true,
         "translator": {
-          "type": "TabularTranslator"
+          "type": "TabularTranslator",
+          "mappings": [
+            {
+              "source": {
+                "name": "STATION_STATUS_CODE",
+                "type": "String",
+                "physicalType": "string"
+              },
+              "destination": {
+                "name": "STATION_STATUS_CODE",
+                "physicalType": "varchar",
+                "length": "8000"
+              }
+            },
+            {
+              "source": {
+                "name": "DESCRIPTION",
+                "type": "String",
+                "physicalType": "string"
+              },
+              "destination": {
+                "name": "DESCRIPTION",
+                "physicalType": "varchar",
+                "length": "8000"
+              }
+            },
+            {
+              "source": {
+                "name": "DISPLAY_ORDER",
+                "type": "Int16",
+                "physicalType": "short"
+              },
+              "destination": {
+                "name": "DISPLAY_ORDER",
+                "physicalType": "smallint"
+              }
+            },
+            {
+              "source": {
+                "name": "EFFECTIVE_DATE",
+                "type": "DateTime",
+                "physicalType": "timestamp"
+              },
+              "destination": {
+                "name": "EFFECTIVE_DATE",
+                "physicalType": "datetime2",
+                "precision": 6
+              }
+            },
+            {
+              "source": {
+                "name": "EXPIRY_DATE",
+                "type": "DateTime",
+                "physicalType": "timestamp"
+              },
+              "destination": {
+                "name": "EXPIRY_DATE",
+                "physicalType": "datetime2",
+                "precision": 6
+              }
+            },
+            {
+              "source": {
+                "name": "CREATE_USER",
+                "type": "String",
+                "physicalType": "string"
+              },
+              "destination": {
+                "name": "CREATE_USER",
+                "physicalType": "varchar",
+                "length": "8000"
+              }
+            },
+            {
+              "source": {
+                "name": "CREATE_DATE",
+                "type": "DateTime",
+                "physicalType": "timestamp"
+              },
+              "destination": {
+                "name": "CREATE_DATE",
+                "physicalType": "datetime2",
+                "precision": 6
+              }
+            },
+            {
+              "source": {
+                "name": "UPDATE_USER",
+                "type": "String",
+                "physicalType": "string"
+              },
+              "destination": {
+                "name": "UPDATE_USER",
+                "physicalType": "varchar",
+                "length": "8000"
+              }
+            },
+            {
+              "source": {
+                "name": "UPDATE_DATE",
+                "type": "DateTime",
+                "physicalType": "timestamp"
+              },
+              "destination": {
+                "name": "UPDATE_DATE",
+                "physicalType": "datetime2",
+                "precision": 6
+              }
+            }
+          ]
         },
         "typeConversionSettings": {
           "typeConversion": {
@@ -380,7 +1252,116 @@
         },
         "enableStaging": true,
         "translator": {
-          "type": "TabularTranslator"
+          "type": "TabularTranslator",
+          "mappings": [
+            {
+              "source": {
+                "name": "SURFACE_TYPE_CODE",
+                "type": "String",
+                "physicalType": "string"
+              },
+              "destination": {
+                "name": "SURFACE_TYPE_CODE",
+                "physicalType": "varchar",
+                "length": "8000"
+              }
+            },
+            {
+              "source": {
+                "name": "DESCRIPTION",
+                "type": "String",
+                "physicalType": "string"
+              },
+              "destination": {
+                "name": "DESCRIPTION",
+                "physicalType": "varchar",
+                "length": "8000"
+              }
+            },
+            {
+              "source": {
+                "name": "DISPLAY_ORDER",
+                "type": "Int16",
+                "physicalType": "short"
+              },
+              "destination": {
+                "name": "DISPLAY_ORDER",
+                "physicalType": "smallint"
+              }
+            },
+            {
+              "source": {
+                "name": "EFFECTIVE_DATE",
+                "type": "DateTime",
+                "physicalType": "timestamp"
+              },
+              "destination": {
+                "name": "EFFECTIVE_DATE",
+                "physicalType": "datetime2",
+                "precision": 6
+              }
+            },
+            {
+              "source": {
+                "name": "EXPIRY_DATE",
+                "type": "DateTime",
+                "physicalType": "timestamp"
+              },
+              "destination": {
+                "name": "EXPIRY_DATE",
+                "physicalType": "datetime2",
+                "precision": 6
+              }
+            },
+            {
+              "source": {
+                "name": "CREATE_USER",
+                "type": "String",
+                "physicalType": "string"
+              },
+              "destination": {
+                "name": "CREATE_USER",
+                "physicalType": "varchar",
+                "length": "8000"
+              }
+            },
+            {
+              "source": {
+                "name": "CREATE_DATE",
+                "type": "DateTime",
+                "physicalType": "timestamp"
+              },
+              "destination": {
+                "name": "CREATE_DATE",
+                "physicalType": "datetime2",
+                "precision": 6
+              }
+            },
+            {
+              "source": {
+                "name": "UPDATE_USER",
+                "type": "String",
+                "physicalType": "string"
+              },
+              "destination": {
+                "name": "UPDATE_USER",
+                "physicalType": "varchar",
+                "length": "8000"
+              }
+            },
+            {
+              "source": {
+                "name": "UPDATE_DATE",
+                "type": "DateTime",
+                "physicalType": "timestamp"
+              },
+              "destination": {
+                "name": "UPDATE_DATE",
+                "physicalType": "datetime2",
+                "precision": 6
+              }
+            }
+          ]
         },
         "typeConversionSettings": {
           "typeConversion": {
@@ -420,7 +1401,152 @@
         },
         "enableStaging": true,
         "translator": {
-          "type": "TabularTranslator"
+          "type": "TabularTranslator",
+          "mappings": [
+            {
+              "source": {
+                "name": "WEATHER_STATION_OWNER_GUID",
+                "type": "String",
+                "physicalType": "string"
+              },
+              "destination": {
+                "name": "WEATHER_STATION_OWNER_GUID",
+                "physicalType": "varchar",
+                "length": "8000"
+              }
+            },
+            {
+              "source": {
+                "name": "OWNER_NAME",
+                "type": "String",
+                "physicalType": "string"
+              },
+              "destination": {
+                "name": "OWNER_NAME",
+                "physicalType": "varchar",
+                "length": "8000"
+              }
+            },
+            {
+              "source": {
+                "name": "OWNER_DISPLAY_NAME",
+                "type": "String",
+                "physicalType": "string"
+              },
+              "destination": {
+                "name": "OWNER_DISPLAY_NAME",
+                "physicalType": "varchar",
+                "length": "8000"
+              }
+            },
+            {
+              "source": {
+                "name": "DESCRIPTION",
+                "type": "String",
+                "physicalType": "string"
+              },
+              "destination": {
+                "name": "DESCRIPTION",
+                "physicalType": "varchar",
+                "length": "8000"
+              }
+            },
+            {
+              "source": {
+                "name": "DISPLAY_ORDER",
+                "type": "Int16",
+                "physicalType": "short"
+              },
+              "destination": {
+                "name": "DISPLAY_ORDER",
+                "physicalType": "smallint"
+              }
+            },
+            {
+              "source": {
+                "name": "OWNER_COMMENT",
+                "type": "String",
+                "physicalType": "string"
+              },
+              "destination": {
+                "name": "OWNER_COMMENT",
+                "physicalType": "varchar",
+                "length": "8000"
+              }
+            },
+            {
+              "source": {
+                "name": "CREATE_USER",
+                "type": "String",
+                "physicalType": "string"
+              },
+              "destination": {
+                "name": "CREATE_USER",
+                "physicalType": "varchar",
+                "length": "8000"
+              }
+            },
+            {
+              "source": {
+                "name": "CREATE_DATE",
+                "type": "DateTime",
+                "physicalType": "timestamp"
+              },
+              "destination": {
+                "name": "CREATE_DATE",
+                "physicalType": "datetime2",
+                "precision": 6
+              }
+            },
+            {
+              "source": {
+                "name": "UPDATE_USER",
+                "type": "String",
+                "physicalType": "string"
+              },
+              "destination": {
+                "name": "UPDATE_USER",
+                "physicalType": "varchar",
+                "length": "8000"
+              }
+            },
+            {
+              "source": {
+                "name": "UPDATE_DATE",
+                "type": "DateTime",
+                "physicalType": "timestamp"
+              },
+              "destination": {
+                "name": "UPDATE_DATE",
+                "physicalType": "datetime2",
+                "precision": 6
+              }
+            },
+            {
+              "source": {
+                "name": "EFFECTIVE_DATE",
+                "type": "DateTime",
+                "physicalType": "timestamp"
+              },
+              "destination": {
+                "name": "EFFECTIVE_DATE",
+                "physicalType": "datetime2",
+                "precision": 6
+              }
+            },
+            {
+              "source": {
+                "name": "EXPIRY_DATE",
+                "type": "DateTime",
+                "physicalType": "timestamp"
+              },
+              "destination": {
+                "name": "EXPIRY_DATE",
+                "physicalType": "datetime2",
+                "precision": 6
+              }
+            }
+          ]
         },
         "typeConversionSettings": {
           "typeConversion": {
@@ -460,7 +1586,126 @@
         },
         "enableStaging": true,
         "translator": {
-          "type": "TabularTranslator"
+          "type": "TabularTranslator",
+          "mappings": [
+            {
+              "source": {
+                "name": "WEATHER_ZONE",
+                "type": "Int16",
+                "physicalType": "short"
+              },
+              "destination": {
+                "name": "WEATHER_ZONE",
+                "physicalType": "smallint"
+              }
+            },
+            {
+              "source": {
+                "name": "DESCRIPTION",
+                "type": "String",
+                "physicalType": "string"
+              },
+              "destination": {
+                "name": "DESCRIPTION",
+                "physicalType": "varchar",
+                "length": "8000"
+              }
+            },
+            {
+              "source": {
+                "name": "DANGER_REGION",
+                "type": "Int16",
+                "physicalType": "short"
+              },
+              "destination": {
+                "name": "DANGER_REGION",
+                "physicalType": "smallint"
+              }
+            },
+            {
+              "source": {
+                "name": "DISPLAY_ORDER",
+                "type": "Int16",
+                "physicalType": "short"
+              },
+              "destination": {
+                "name": "DISPLAY_ORDER",
+                "physicalType": "smallint"
+              }
+            },
+            {
+              "source": {
+                "name": "CREATE_USER",
+                "type": "String",
+                "physicalType": "string"
+              },
+              "destination": {
+                "name": "CREATE_USER",
+                "physicalType": "varchar",
+                "length": "8000"
+              }
+            },
+            {
+              "source": {
+                "name": "CREATE_DATE",
+                "type": "DateTime",
+                "physicalType": "timestamp"
+              },
+              "destination": {
+                "name": "CREATE_DATE",
+                "physicalType": "datetime2",
+                "precision": 6
+              }
+            },
+            {
+              "source": {
+                "name": "UPDATE_USER",
+                "type": "String",
+                "physicalType": "string"
+              },
+              "destination": {
+                "name": "UPDATE_USER",
+                "physicalType": "varchar",
+                "length": "8000"
+              }
+            },
+            {
+              "source": {
+                "name": "UPDATE_DATE",
+                "type": "DateTime",
+                "physicalType": "timestamp"
+              },
+              "destination": {
+                "name": "UPDATE_DATE",
+                "physicalType": "datetime2",
+                "precision": 6
+              }
+            },
+            {
+              "source": {
+                "name": "EFFECTIVE_DATE",
+                "type": "DateTime",
+                "physicalType": "timestamp"
+              },
+              "destination": {
+                "name": "EFFECTIVE_DATE",
+                "physicalType": "datetime2",
+                "precision": 6
+              }
+            },
+            {
+              "source": {
+                "name": "EXPIRY_DATE",
+                "type": "DateTime",
+                "physicalType": "timestamp"
+              },
+              "destination": {
+                "name": "EXPIRY_DATE",
+                "physicalType": "datetime2",
+                "precision": 6
+              }
+            }
+          ]
         },
         "typeConversionSettings": {
           "typeConversion": {
@@ -500,7 +1745,104 @@
         },
         "enableStaging": true,
         "translator": {
-          "type": "TabularTranslator"
+          "type": "TabularTranslator",
+          "mappings": [
+            {
+              "source": {
+                "name": "WIND_SPEED_FACTOR_GUID",
+                "type": "String",
+                "physicalType": "string"
+              },
+              "destination": {
+                "name": "WIND_SPEED_FACTOR_GUID",
+                "physicalType": "varchar",
+                "length": "8000"
+              }
+            },
+            {
+              "source": {
+                "name": "SURFACE_TYPE_CODE",
+                "type": "String",
+                "physicalType": "string"
+              },
+              "destination": {
+                "name": "SURFACE_TYPE_CODE",
+                "physicalType": "varchar",
+                "length": "8000"
+              }
+            },
+            {
+              "source": {
+                "name": "WIND_SPEED_HEIGHT_CODE",
+                "type": "String",
+                "physicalType": "string"
+              },
+              "destination": {
+                "name": "WIND_SPEED_HEIGHT_CODE",
+                "physicalType": "varchar",
+                "length": "8000"
+              }
+            },
+            {
+              "source": {
+                "name": "ADJUSTMENT_FACTOR",
+                "type": "Single",
+                "physicalType": "float"
+              },
+              "destination": {
+                "name": "ADJUSTMENT_FACTOR",
+                "physicalType": "real"
+              }
+            },
+            {
+              "source": {
+                "name": "CREATE_USER",
+                "type": "String",
+                "physicalType": "string"
+              },
+              "destination": {
+                "name": "CREATE_USER",
+                "physicalType": "varchar",
+                "length": "8000"
+              }
+            },
+            {
+              "source": {
+                "name": "CREATE_DATE",
+                "type": "DateTime",
+                "physicalType": "timestamp"
+              },
+              "destination": {
+                "name": "CREATE_DATE",
+                "physicalType": "datetime2",
+                "precision": 6
+              }
+            },
+            {
+              "source": {
+                "name": "UPDATE_USER",
+                "type": "String",
+                "physicalType": "string"
+              },
+              "destination": {
+                "name": "UPDATE_USER",
+                "physicalType": "varchar",
+                "length": "8000"
+              }
+            },
+            {
+              "source": {
+                "name": "UPDATE_DATE",
+                "type": "DateTime",
+                "physicalType": "timestamp"
+              },
+              "destination": {
+                "name": "UPDATE_DATE",
+                "physicalType": "datetime2",
+                "precision": 6
+              }
+            }
+          ]
         },
         "typeConversionSettings": {
           "typeConversion": {
@@ -540,7 +1882,116 @@
         },
         "enableStaging": true,
         "translator": {
-          "type": "TabularTranslator"
+          "type": "TabularTranslator",
+          "mappings": [
+            {
+              "source": {
+                "name": "WIND_SPEED_HEIGHT_CODE",
+                "type": "String",
+                "physicalType": "string"
+              },
+              "destination": {
+                "name": "WIND_SPEED_HEIGHT_CODE",
+                "physicalType": "varchar",
+                "length": "8000"
+              }
+            },
+            {
+              "source": {
+                "name": "DESCRIPTION",
+                "type": "String",
+                "physicalType": "string"
+              },
+              "destination": {
+                "name": "DESCRIPTION",
+                "physicalType": "varchar",
+                "length": "8000"
+              }
+            },
+            {
+              "source": {
+                "name": "DISPLAY_ORDER",
+                "type": "Int16",
+                "physicalType": "short"
+              },
+              "destination": {
+                "name": "DISPLAY_ORDER",
+                "physicalType": "smallint"
+              }
+            },
+            {
+              "source": {
+                "name": "EFFECTIVE_DATE",
+                "type": "DateTime",
+                "physicalType": "timestamp"
+              },
+              "destination": {
+                "name": "EFFECTIVE_DATE",
+                "physicalType": "datetime2",
+                "precision": 6
+              }
+            },
+            {
+              "source": {
+                "name": "EXPIRY_DATE",
+                "type": "DateTime",
+                "physicalType": "timestamp"
+              },
+              "destination": {
+                "name": "EXPIRY_DATE",
+                "physicalType": "datetime2",
+                "precision": 6
+              }
+            },
+            {
+              "source": {
+                "name": "CREATE_USER",
+                "type": "String",
+                "physicalType": "string"
+              },
+              "destination": {
+                "name": "CREATE_USER",
+                "physicalType": "varchar",
+                "length": "8000"
+              }
+            },
+            {
+              "source": {
+                "name": "CREATE_DATE",
+                "type": "DateTime",
+                "physicalType": "timestamp"
+              },
+              "destination": {
+                "name": "CREATE_DATE",
+                "physicalType": "datetime2",
+                "precision": 6
+              }
+            },
+            {
+              "source": {
+                "name": "UPDATE_USER",
+                "type": "String",
+                "physicalType": "string"
+              },
+              "destination": {
+                "name": "UPDATE_USER",
+                "physicalType": "varchar",
+                "length": "8000"
+              }
+            },
+            {
+              "source": {
+                "name": "UPDATE_DATE",
+                "type": "DateTime",
+                "physicalType": "timestamp"
+              },
+              "destination": {
+                "name": "UPDATE_DATE",
+                "physicalType": "datetime2",
+                "precision": 6
+              }
+            }
+          ]
         },
         "typeConversionSettings": {
           "typeConversion": {
@@ -580,7 +2031,153 @@
         },
         "enableStaging": true,
         "translator": {
-          "type": "TabularTranslator"
+          "type": "TabularTranslator",
+          "mappings": [
+            {
+              "source": {
+                "name": "STATION_GROUP_GUID",
+                "type": "String",
+                "physicalType": "string"
+              },
+              "destination": {
+                "name": "STATION_GROUP_GUID",
+                "physicalType": "varchar",
+                "length": "8000"
+              }
+            },
+            {
+              "source": {
+                "name": "GROUP_NAME",
+                "type": "String",
+                "physicalType": "string"
+              },
+              "destination": {
+                "name": "GROUP_NAME",
+                "physicalType": "varchar",
+                "length": "8000"
+              }
+            },
+            {
+              "source": {
+                "name": "GROUP_OWNER_USER_TYPE",
+                "type": "String",
+                "physicalType": "string"
+              },
+              "destination": {
+                "name": "GROUP_OWNER_USER_TYPE",
+                "physicalType": "varchar",
+                "length": "8000"
+              }
+            },
+            {
+              "source": {
+                "name": "GROUP_OWNER_USER_USERID",
+                "type": "String",
+                "physicalType": "string"
+              },
+              "destination": {
+                "name": "GROUP_OWNER_USER_USERID",
+                "physicalType": "varchar",
+                "length": "8000"
+              }
+            },
+            {
+              "source": {
+                "name": "GROUP_OWNER_USER_GUID",
+                "type": "String",
+                "physicalType": "string"
+              },
+              "destination": {
+                "name": "GROUP_OWNER_USER_GUID",
+                "physicalType": "varchar",
+                "length": "8000"
+              }
+            },
+            {
+              "source": {
+                "name": "GROUP_DESCRIPTION",
+                "type": "String",
+                "physicalType": "string"
+              },
+              "destination": {
+                "name": "GROUP_DESCRIPTION",
+                "physicalType": "varchar",
+                "length": "8000"
+              }
+            },
+            {
+              "source": {
+                "name": "GROUP_CREATED_TIMESTAMP",
+                "type": "DateTime",
+                "physicalType": "timestamp"
+              },
+              "destination": {
+                "name": "GROUP_CREATED_TIMESTAMP",
+                "physicalType": "datetime2",
+                "precision": 6
+              }
+            },
+            {
+              "source": {
+                "name": "SEARCH_PARAMETER",
+                "type": "String",
+                "physicalType": "string"
+              },
+              "destination": {
+                "name": "SEARCH_PARAMETER",
+                "physicalType": "varchar",
+                "length": "8000"
+              }
+            },
+            {
+              "source": {
+                "name": "CREATE_USER",
+                "type": "String",
+                "physicalType": "string"
+              },
+              "destination": {
+                "name": "CREATE_USER",
+                "physicalType": "varchar",
+                "length": "8000"
+              }
+            },
+            {
+              "source": {
+                "name": "CREATE_DATE",
+                "type": "DateTime",
+                "physicalType": "timestamp"
+              },
+              "destination": {
+                "name": "CREATE_DATE",
+                "physicalType": "datetime2",
+                "precision": 6
+              }
+            },
+            {
+              "source": {
+                "name": "UPDATE_USER",
+                "type": "String",
+                "physicalType": "string"
+              },
+              "destination": {
+                "name": "UPDATE_USER",
+                "physicalType": "varchar",
+                "length": "8000"
+              }
+            },
+            {
+              "source": {
+                "name": "UPDATE_DATE",
+                "type": "DateTime",
+                "physicalType": "timestamp"
+              },
+              "destination": {
+                "name": "UPDATE_DATE",
+                "physicalType": "datetime2",
+                "precision": 6
+              }
+            }
+          ]
         },
         "typeConversionSettings": {
           "typeConversion": {
@@ -620,7 +2217,104 @@
         },
         "enableStaging": true,
         "translator": {
-          "type": "TabularTranslator"
+          "type": "TabularTranslator",
+          "mappings": [
+            {
+              "source": {
+                "name": "STATION_GROUP_MEMBER_GUID",
+                "type": "String",
+                "physicalType": "string"
+              },
+              "destination": {
+                "name": "STATION_GROUP_MEMBER_GUID",
+                "physicalType": "varchar",
+                "length": "8000"
+              }
+            },
+            {
+              "source": {
+                "name": "WEATHER_STATION_GUID",
+                "type": "String",
+                "physicalType": "string"
+              },
+              "destination": {
+                "name": "WEATHER_STATION_GUID",
+                "physicalType": "varchar",
+                "length": "8000"
+              }
+            },
+            {
+              "source": {
+                "name": "STATION_GROUP_GUID",
+                "type": "String",
+                "physicalType": "string"
+              },
+              "destination": {
+                "name": "STATION_GROUP_GUID",
+                "physicalType": "varchar",
+                "length": "8000"
+              }
+            },
+            {
+              "source": {
+                "name": "DISPLAY_ORDER",
+                "type": "Int16",
+                "physicalType": "short"
+              },
+              "destination": {
+                "name": "DISPLAY_ORDER",
+                "physicalType": "smallint"
+              }
+            },
+            {
+              "source": {
+                "name": "CREATE_USER",
+                "type": "String",
+                "physicalType": "string"
+              },
+              "destination": {
+                "name": "CREATE_USER",
+                "physicalType": "varchar",
+                "length": "8000"
+              }
+            },
+            {
+              "source": {
+                "name": "CREATE_DATE",
+                "type": "DateTime",
+                "physicalType": "timestamp"
+              },
+              "destination": {
+                "name": "CREATE_DATE",
+                "physicalType": "datetime2",
+                "precision": 6
+              }
+            },
+            {
+              "source": {
+                "name": "UPDATE_USER",
+                "type": "String",
+                "physicalType": "string"
+              },
+              "destination": {
+                "name": "UPDATE_USER",
+                "physicalType": "varchar",
+                "length": "8000"
+              }
+            },
+            {
+              "source": {
+                "name": "UPDATE_DATE",
+                "type": "DateTime",
+                "physicalType": "timestamp"
+              },
+              "destination": {
+                "name": "UPDATE_DATE",
+                "physicalType": "datetime2",
+                "precision": 6
+              }
+            }
+          ]
         },
         "typeConversionSettings": {
           "typeConversion": {
@@ -660,7 +2354,161 @@
         },
         "enableStaging": true,
         "translator": {
-          "type": "TabularTranslator"
+          "type": "TabularTranslator",
+          "mappings": [
+            {
+              "source": {
+                "name": "STATION_INDICES_PERIOD_GUID",
+                "type": "String",
+                "physicalType": "string"
+              },
+              "destination": {
+                "name": "STATION_INDICES_PERIOD_GUID",
+                "physicalType": "varchar",
+                "length": "8000"
+              }
+            },
+            {
+              "source": {
+                "name": "WEATHER_STATION_GUID",
+                "type": "String",
+                "physicalType": "string"
+              },
+              "destination": {
+                "name": "WEATHER_STATION_GUID",
+                "physicalType": "varchar",
+                "length": "8000"
+              }
+            },
+            {
+              "source": {
+                "name": "PERIOD_START_DATE",
+                "type": "DateTime",
+                "physicalType": "timestamp"
+              },
+              "destination": {
+                "name": "PERIOD_START_DATE",
+                "physicalType": "datetime2",
+                "precision": 6
+              }
+            },
+            {
+              "source": {
+                "name": "PERIOD_END_DATE",
+                "type": "DateTime",
+                "physicalType": "timestamp"
+              },
+              "destination": {
+                "name": "PERIOD_END_DATE",
+                "physicalType": "datetime2",
+                "precision": 6
+              }
+            },
+            {
+              "source": {
+                "name": "ACTIVE_IND",
+                "type": "String",
+                "physicalType": "string"
+              },
+              "destination": {
+                "name": "ACTIVE_IND",
+                "physicalType": "varchar",
+                "length": "8000"
+              }
+            },
+            {
+              "source": {
+                "name": "OVER_WINTER_PRECIPITATION",
+                "type": "Double",
+                "physicalType": "double"
+              },
+              "destination": {
+                "name": "OVER_WINTER_PRECIPITATION",
+                "physicalType": "float"
+              }
+            },
+            {
+              "source": {
+                "name": "FINE_FUEL_MOISTURE_CODE",
+                "type": "Double",
+                "physicalType": "double"
+              },
+              "destination": {
+                "name": "FINE_FUEL_MOISTURE_CODE",
+                "physicalType": "float"
+              }
+            },
+            {
+              "source": {
+                "name": "DROUGHT_CODE",
+                "type": "Double",
+                "physicalType": "double"
+              },
+              "destination": {
+                "name": "DROUGHT_CODE",
+                "physicalType": "float"
+              }
+            },
+            {
+              "source": {
+                "name": "DUFF_MOISTURE_CODE",
+                "type": "Double",
+                "physicalType": "double"
+              },
+              "destination": {
+                "name": "DUFF_MOISTURE_CODE",
+                "physicalType": "float"
+              }
+            },
+            {
+              "source": {
+                "name": "CREATE_USER",
+                "type": "String",
+                "physicalType": "string"
+              },
+              "destination": {
+                "name": "CREATE_USER",
+                "physicalType": "varchar",
+                "length": "8000"
+              }
+            },
+            {
+              "source": {
+                "name": "CREATE_DATE",
+                "type": "DateTime",
+                "physicalType": "timestamp"
+              },
+              "destination": {
+                "name": "CREATE_DATE",
+                "physicalType": "datetime2",
+                "precision": 6
+              }
+            },
+            {
+              "source": {
+                "name": "UPDATE_USER",
+                "type": "String",
+                "physicalType": "string"
+              },
+              "destination": {
+                "name": "UPDATE_USER",
+                "physicalType": "varchar",
+                "length": "8000"
+              }
+            },
+            {
+              "source": {
+                "name": "UPDATE_DATE",
+                "type": "DateTime",
+                "physicalType": "timestamp"
+              },
+              "destination": {
+                "name": "UPDATE_DATE",
+                "physicalType": "datetime2",
+                "precision": 6
+              }
+            }
+          ]
         },
         "typeConversionSettings": {
           "typeConversion": {
