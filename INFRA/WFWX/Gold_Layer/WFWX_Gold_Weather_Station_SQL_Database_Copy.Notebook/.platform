@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "WFWX_Gold_Weather_Station_SQL_Database_Copy"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "b94a5578-323c-8afe-4eab-3579fcb71955"
+  }
+}

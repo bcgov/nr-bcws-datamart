@@ -1,0 +1,137 @@
+{
+  "properties": {
+    "jobMode": "CDC",
+    "fullLoadBehavior": "Truncate",
+    "source": {
+      "type": "LakehouseTable",
+      "connectionSettings": {
+        "type": "Lakehouse",
+        "typeProperties": {
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "artifactId": "05e93564-142c-b980-4c7b-65ffe7fa1084",
+          "rootFolder": "Tables"
+        },
+        "externalReferences": {
+          "connection": "fb8ef497-6b19-4578-b7b1-8cd719d8aead"
+        }
+      }
+    },
+    "destination": {
+      "type": "DataWarehouseTable",
+      "connectionSettings": {
+        "type": "DataWarehouse",
+        "typeProperties": {
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "artifactId": "833f8fd6-4934-81eb-47e7-2a886194faec",
+          "endPoint": "abjnw3ynhwfevmbw2nuf4nm23q-4pj4gmw6tfievkaxet3rl6dn5m.datawarehouse.fabric.microsoft.com"
+        }
+      }
+    },
+    "policy": {
+      "timeout": "0.12:00:00",
+      "retry": 0
+    }
+  },
+  "activities": [
+    {
+      "id": "ae4fd6b5-d64c-4aac-8b70-798ec057ec26",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "querySettings": {
+              "queryName": "qry_Daily_Weather_Measurement",
+              "query": "SELECT DWM.DAILY_WEATHER_MEAS_GUID,\r\n       DWM.WEATHER_STATION_GUID,\r\n       DWM.WEATHER_TIMESTAMP_MSEC,\r\n       DWM.WEATHER_TIMESTAMP,\r\n       DWM.DAILY_MEASUREMENT_TYPE_CODE,\r\n       DWM.TEMPERATURE,\r\n       DWM.TEMPERATURE_MIN,\r\n       DWM.TEMPERATURE_MAX,\r\n       DWM.RELATIVE_HUMIDITY,\r\n       DWM.RELATIVE_HUMIDITY_MIN,\r\n       DWM.RELATIVE_HUMIDITY_MAX,\r\n       DWM.PRECIPITATION,\r\n       DWM.WIND_SPEED,\r\n       DWM.WIND_DIRECTION_DEGREES,\r\n       DWM.ADJUSTED_WIND_SPEED,\r\n       DWM.DAILY_SEVERITY_RATING,\r\n       DWM.DROUGHT_CODE,\r\n       DWM.DUFF_MOISTURE_CODE,\r\n       DWM.FINE_FUEL_MOISTURE_CODE,\r\n       DWM.GRASSLAND_CURING,\r\n       DWM.BUILD_UP_INDEX,\r\n       DWM.DANGER_FOREST_INDEX,\r\n       DWM.DANGER_GRASSLAND_INDEX,\r\n       DWM.DANGER_SCRUB_INDEX,\r\n       DWM.FIRE_WEATHER_INDEX,\r\n       DWM.INITIAL_SPREAD_INDEX,\r\n       DWM.MISSING_HOURLY_DATA_IND,\r\n       DWM.OBSERVATION_VALID_IND,\r\n       DWM.OBSERVATION_VALID_COMMENT,\r\n       DWM.ARCHIVED_IND,\r\n       DWM.LAST_UPDATED_TIMESTAMP_MSEC,\r\n       DWM.LAST_UPDATED_TIMESTAMP,\r\n       DWM.CREATE_USER,\r\n       DWM.CREATE_DATE,\r\n       DWM.UPDATE_USER,\r\n       DWM.UPDATE_DATE\r\nFROM dbo.DAILY_WEATHER_MEAS DWM\r\n  INNER JOIN dbo.DAILY_MEASUREMENT_TYPE_CODE DMTC ON DMTC.DAILY_MEASUREMENT_TYPE_CODE = DWM.DAILY_MEASUREMENT_TYPE_CODE\r\nUNION ALL \r\nSELECT DWM.DAILY_WEATHER_MEAS_HIST_GUID AS DAILY_WEATHER_MEAS_GUID,\r\n       DWM.WEATHER_STATION_GUID,\r\n       DWM.WEATHER_TIMESTAMP_MSEC,\r\n       DWM.WEATHER_TIMESTAMP,\r\n       DWM.DAILY_MEASUREMENT_TYPE_CODE,\r\n       DWM.TEMPERATURE,\r\n       DWM.TEMPERATURE_MIN,\r\n       DWM.TEMPERATURE_MAX,\r\n       DWM.RELATIVE_HUMIDITY,\r\n       DWM.RELATIVE_HUMIDITY_MIN,\r\n       DWM.RELATIVE_HUMIDITY_MAX,\r\n       DWM.PRECIPITATION,\r\n       DWM.WIND_SPEED,\r\n       DWM.WIND_DIRECTION_DEGREES,\r\n       DWM.ADJUSTED_WIND_SPEED,\r\n       DWM.DAILY_SEVERITY_RATING,\r\n       DWM.DROUGHT_CODE,\r\n       DWM.DUFF_MOISTURE_CODE,\r\n       DWM.FINE_FUEL_MOISTURE_CODE,\r\n       DWM.GRASSLAND_CURING,\r\n       DWM.BUILD_UP_INDEX,\r\n       DWM.DANGER_FOREST_INDEX,\r\n       DWM.DANGER_GRASSLAND_INDEX,\r\n       DWM.DANGER_SCRUB_INDEX,\r\n       DWM.FIRE_WEATHER_INDEX,\r\n       DWM.INITIAL_SPREAD_INDEX,\r\n       DWM.MISSING_HOURLY_DATA_IND,\r\n       DWM.OBSERVATION_VALID_IND,\r\n       DWM.OBSERVATION_VALID_COMMENT,\r\n       DWM.ARCHIVED_IND,\r\n       DWM.LAST_UPDATED_TIMESTAMP_MSEC,\r\n       DWM.LAST_UPDATED_TIMESTAMP,\r\n       DWM.CREATE_USER,\r\n       DWM.CREATE_DATE,\r\n       DWM.UPDATE_USER,\r\n       DWM.UPDATE_DATE\r\nFROM dbo.DAILY_WEATHER_MEAS_HIST DWM\r\n  INNER JOIN dbo.DAILY_MEASUREMENT_TYPE_CODE DMTC ON DMTC.DAILY_MEASUREMENT_TYPE_CODE = DWM.DAILY_MEASUREMENT_TYPE_CODE "
+            }
+          },
+          "changeDataSettings": {
+            "readMethod": "SnapshotPlusIncremental",
+            "columns": [
+              {
+                "name": "LAST_UPDATED_TIMESTAMP_MSEC",
+                "type": "Decimal",
+                "physicalType": "decimal"
+              }
+            ],
+            "nullWatermarkBehavior": "Skip"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "tableOption": "autoCreate",
+          "upsertSettings": {
+            "keys": [
+              "DAILY_WEATHER_MEAS_GUID"
+            ]
+          },
+          "writeBehavior": "Upsert",
+          "datasetSettings": {
+            "schema": "dbo",
+            "table": "DAILY_WEATHER_MEASUREMENT"
+          }
+        },
+        "enableStaging": true,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "3267ccf7-8609-4729-9582-9da3281496fc",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "querySettings": {
+              "queryName": "qry_Hourly_Weather_Measurement",
+              "query": "SELECT HWM.HOURLY_WEATHER_MEAS_HIST_GUID AS HOURLY_WEATHER_MEAS_GUID,\r\n       HWM.WEATHER_STATION_GUID,\r\n       HWM.WEATHER_TIMESTAMP_MSEC,\r\n       HWM.WEATHER_TIMESTAMP,\r\n       HWM.HOURLY_MEASUREMENT_TYPE_CODE,\r\n       HMTC.DESCRIPTION AS HOURLY_MEASUREMENT_TYPE_DESC,\r\n       HWM.TEMPERATURE,\r\n       HWM.BAROMETRIC_PRESSURE,\r\n       HWM.RELATIVE_HUMIDITY,\r\n       HWM.PRECIPITATION,\r\n       HWM.WIND_SPEED,\r\n       HWM.WIND_DIRECTION_DEGREES,\r\n       HWM.FINE_FUEL_MOISTURE_CODE,\r\n       HWM.FIRE_WEATHER_INDEX,\r\n       HWM.INITIAL_SPREAD_INDEX,\r\n       HWM.OBSERVATION_VALID_IND,\r\n       HWM.OBSERVATION_VALID_COMMENT,\r\n       HWM.ADJUSTED_WIND_SPEED,\r\n       AWMH.BATTERY_SUPPLY_CURRENT,\r\n       AWMH.BATTERY_SUPPLY_VOLTAGE,\r\n       AWMH.FUEL_STICK_MOISTURE,\r\n       AWMH.FUEL_STICK_TEMPERATURE,\r\n       AWMH.PRECIP_PLUVIO_1_STATUS,\r\n       AWMH.PRECIP_PLUVIO_1_TOTAL,\r\n       AWMH.PRECIP_PLUVIO_2_STATUS,\r\n       AWMH.PRECIP_PLUVIO_2_TOTAL,\r\n       AWMH.PRECIP_RIT_STATUS,\r\n       AWMH.PRECIP_RIT_TOTAL,\r\n       AWMH.PRECIP_RGT,\r\n       NULL AS PRECIP_PC2_STATUS,\r\n       NULL AS PRECIP_PC2_TOTAL,\r\n       AWMH.RELATIVE_HUMIDITY_HOURLY_AVG,\r\n       AWMH.RN_1_PLUVIO_1,\r\n       AWMH.RN_1_PLUVIO_2,\r\n       AWMH.RN_1_RIT,\r\n       NULL AS RN_1_PC2,\r\n       AWMH.SNOW_DEPTH,\r\n       AWMH.SNOW_DEPTH_QUALITY,\r\n       AWMH.SOLAR_RADIATION_CM3,\r\n       AWMH.SOLAR_RADIATION_LICOR,\r\n       AWMH.SOLAR_SUPPLY_CURRENT,\r\n       AWMH.SOLAR_SUPPLY_VOLTAGE,\r\n       AWMH.TEMPERATURE_HOURLY_AVERAGE,\r\n       AWMH.WIND_SPEED_HOURLY_AVERAGE,\r\n       AWMH.WIND_DIRECTION_HOURLY_AVERAGE,\r\n       AWMH.WIND_SPEED_MAX_10_MINUTE,\r\n       AWMH.WIND_GUST,\r\n       HWM.SOIL_MOISTURE_PROBE_1,\r\n       HWM.SOIL_MOISTURE_PROBE_2,\r\n       HWM.SOIL_MOISTURE_PROBE_3,\r\n       HWM.SOIL_TEMPERATURE_PROBE_1,\r\n       HWM.SOIL_TEMPERATURE_PROBE_2,\r\n       HWM.SOIL_TEMPERATURE_PROBE_3,\r\n       HWM.ARCHIVED_IND,\r\n       HWM.LAST_UPDATED_TIMESTAMP_MSEC,\r\n       HWM.LAST_UPDATED_TIMESTAMP,\r\n       HWM.CREATE_USER,\r\n       HWM.CREATE_DATE,\r\n       HWM.UPDATE_USER,\r\n       HWM.UPDATE_DATE\r\nFROM dbo.HOURLY_WEATHER_MEAS_HIST HWM\r\n  INNER JOIN dbo.ANCIL_WEATHER_MEAS_HIST AWMH ON AWMH.WEATHER_STATION_GUID = HWM.WEATHER_STATION_GUID\r\n                                         AND AWMH.WEATHER_TIMESTAMP_MSEC = HWM.WEATHER_TIMESTAMP_MSEC\r\n  INNER JOIN dbo.HOURLY_MEASUREMENT_TYPE_CODE HMTC ON HMTC.HOURLY_MEASUREMENT_TYPE_CODE = HWM.HOURLY_MEASUREMENT_TYPE_CODE\r\nUNION ALL\r\nSELECT HWM.HOURLY_WEATHER_MEAS_GUID,\r\n       HWM.WEATHER_STATION_GUID,\r\n       HWM.WEATHER_TIMESTAMP_MSEC,\r\n       HWM.WEATHER_TIMESTAMP,\r\n       HWM.HOURLY_MEASUREMENT_TYPE_CODE,\r\n       HMTC.DESCRIPTION AS HOURLY_MEASUREMENT_TYPE_DESC,\r\n       HWM.TEMPERATURE,\r\n       HWM.BAROMETRIC_PRESSURE,\r\n       HWM.RELATIVE_HUMIDITY,\r\n       HWM.PRECIPITATION,\r\n       HWM.WIND_SPEED,\r\n       HWM.WIND_DIRECTION_DEGREES,\r\n       HWM.FINE_FUEL_MOISTURE_CODE,\r\n       HWM.FIRE_WEATHER_INDEX,\r\n       HWM.INITIAL_SPREAD_INDEX,\r\n       HWM.OBSERVATION_VALID_IND,\r\n       HWM.OBSERVATION_VALID_COMMENT,\r\n       HWM.ADJUSTED_WIND_SPEED,\r\n       HWM.BATTERY_SUPPLY_CURRENT,\r\n       HWM.BATTERY_SUPPLY_VOLTAGE,\r\n       HWM.FUEL_STICK_MOISTURE,\r\n       HWM.FUEL_STICK_TEMPERATURE,\r\n       HWM.PRECIP_PLUVIO_1_STATUS,\r\n       HWM.PRECIP_PLUVIO_1_TOTAL,\r\n       HWM.PRECIP_PLUVIO_2_STATUS,\r\n       HWM.PRECIP_PLUVIO_2_TOTAL,\r\n       HWM.PRECIP_RIT_STATUS,\r\n       HWM.PRECIP_RIT_TOTAL,\r\n       HWM.PRECIP_RGT,\r\n       HWM.PRECIP_PC2_STATUS,\r\n       HWM.PRECIP_PC2_TOTAL,\r\n       HWM.RELATIVE_HUMIDITY_HOURLY_AVG,\r\n       HWM.RN_1_PLUVIO_1,\r\n       HWM.RN_1_PLUVIO_2,\r\n       HWM.RN_1_RIT,\r\n       HWM.RN_1_PC2,\r\n       HWM.SNOW_DEPTH,\r\n       HWM.SNOW_DEPTH_QUALITY,\r\n       HWM.SOLAR_RADIATION_CM3,\r\n       HWM.SOLAR_RADIATION_LICOR,\r\n       HWM.SOLAR_SUPPLY_CURRENT,\r\n       HWM.SOLAR_SUPPLY_VOLTAGE,\r\n       HWM.TEMPERATURE_HOURLY_AVERAGE,\r\n       HWM.WIND_SPEED_HOURLY_AVERAGE,\r\n       HWM.WIND_DIRECTION_HOURLY_AVERAGE,\r\n       HWM.WIND_SPEED_MAX_10_MINUTE,\r\n       HWM.WIND_GUST,\r\n       HWM.SOIL_MOISTURE_PROBE_1,\r\n       HWM.SOIL_MOISTURE_PROBE_2,\r\n       HWM.SOIL_MOISTURE_PROBE_3,\r\n       HWM.SOIL_TEMPERATURE_PROBE_1,\r\n       HWM.SOIL_TEMPERATURE_PROBE_2,\r\n       HWM.SOIL_TEMPERATURE_PROBE_3,\r\n       HWM.ARCHIVED_IND,\r\n       HWM.LAST_UPDATED_TIMESTAMP_MSEC,\r\n       HWM.LAST_UPDATED_TIMESTAMP,\r\n       HWM.CREATE_USER,\r\n       HWM.CREATE_DATE,\r\n       HWM.UPDATE_USER,\r\n       HWM.UPDATE_DATE\r\nFROM dbo.HOURLY_WEATHER_MEAS HWM\r\n  INNER JOIN dbo.HOURLY_MEASUREMENT_TYPE_CODE HMTC ON HMTC.HOURLY_MEASUREMENT_TYPE_CODE = HWM.HOURLY_MEASUREMENT_TYPE_CODE"
+            }
+          },
+          "changeDataSettings": {
+            "readMethod": "SnapshotPlusIncremental",
+            "columns": [
+              {
+                "name": "LAST_UPDATED_TIMESTAMP_MSEC",
+                "type": "Decimal",
+                "physicalType": "decimal"
+              }
+            ],
+            "nullWatermarkBehavior": "Skip"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "tableOption": "autoCreate",
+          "upsertSettings": {
+            "keys": [
+              "HOURLY_WEATHER_MEAS_GUID"
+            ]
+          },
+          "writeBehavior": "Upsert",
+          "datasetSettings": {
+            "schema": "dbo",
+            "table": "HOURLY_WEATHER_MEASUREMENT"
+          }
+        },
+        "enableStaging": true,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    }
+  ]
+}

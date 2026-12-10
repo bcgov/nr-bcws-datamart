@@ -1,0 +1,746 @@
+{
+  "properties": {
+    "jobMode": "CDC",
+    "fullLoadBehavior": "Truncate",
+    "source": {
+      "type": "OracleTable",
+      "connectionSettings": {
+        "type": "Oracle",
+        "externalReferences": {
+          "connection": "19125855-6ea7-4acf-bdf8-6ddb76d6f4bb"
+        }
+      }
+    },
+    "destination": {
+      "type": "LakehouseTable",
+      "connectionSettings": {
+        "type": "Lakehouse",
+        "typeProperties": {
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "artifactId": "05e93564-142c-b980-4c7b-65ffe7fa1084",
+          "rootFolder": "Tables"
+        }
+      }
+    },
+    "policy": {
+      "timeout": "0.12:00:00",
+      "retry": 0
+    }
+  },
+  "activities": [
+    {
+      "id": "3738b404-702f-4843-bd62-0c14e641ec61",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "querySettings": {
+              "queryName": "qry_weather_stations",
+              "query": "SELECT ws.weather_station_guid,\r\n       ws.station_status_code,\r\n       ssc.description AS station_status_desc,\r\n       ws.station_code,\r\n       ws.station_acronym,\r\n       ws.station_name,\r\n       ws.station_comment,\r\n       ws.crd_station_name,\r\n       ws.station_ranking,\r\n       ws.station_access_type_code,\r\n       satc.description AS station_access_type_desc,\r\n       ws.site_type_code,\r\n       stc.description AS site_type_desc,\r\n       ws.influencing_aspect_code,\r\n       iac.description AS influencing_aspect_desc,\r\n       ws.weather_station_owner_guid,\r\n       wso.owner_name,\r\n       wso.owner_display_name,\r\n       wso.owner_comment,\r\n       ws.data_logger_type_code,\r\n       dltc.description AS data_logger_type_desc,\r\n       ws.weather_zone,\r\n       wz.description AS weather_zone_desc,\r\n       wz.danger_region,\r\n       ws.station_access_description,\r\n       ws.fire_centre_org_unit_ident,\r\n       fc.fire_zone_org_unit_name AS fire_centre,\r\n       ws.zone_org_unit_identifier,\r\n       fz.fire_zone_org_unit_name AS fire_zone,\r\n       ws.data_source_code AS data_source,\r\n       ws.installation_timestamp_msec,\r\n       ws.decommission_timestamp_msec,\r\n       ws.hourly_ind,\r\n       ws.over_winter_precip_adj_ind,\r\n       ws.pluvio_snow_guage_ind,\r\n       ws.auto_update_lat_lon_ind,\r\n       ws.latitude,\r\n       ws.longitude,\r\n       ws.elevation_m,\r\n       ws.influencing_slope,\r\n       ws.surface_type_code,\r\n       stcd.description AS surface_type_desc,\r\n       ws.wind_speed_height_code AS windspeed_adjustment_height,\r\n       ws.windspeed_adjustment_roughness,\r\n       ws.eccc_file_base_url_template,\r\n       ws.last_processed_source_time,\r\n       ws.last_updated_timestamp_msec,\r\n       ws.create_user,\r\n       ws.create_date,\r\n       ws.update_user,\r\n       ws.update_date\r\nFROM app_wf1_weather.weather_station ws\r\n  INNER JOIN app_wf1_weather.station_status_code ssc ON ssc.station_status_code = ws.station_status_code\r\n  INNER JOIN app_wf1_weather.data_logger_type_code dltc ON dltc.data_logger_type_code = ws.data_logger_type_code\r\n  LEFT JOIN app_wf1_weather.influencing_aspect_code iac ON iac.influencing_aspect_code = ws.influencing_aspect_code\r\n  LEFT JOIN app_wf1_weather.site_type_code stc ON stc.site_type_code = ws.site_type_code\r\n  LEFT JOIN app_wf1_weather.station_access_type_code satc ON satc.station_access_type_code = ws.station_access_type_code\r\n  LEFT JOIN app_wf1_weather.surface_type_code stcd ON stcd.surface_type_code = ws.surface_type_code\r\n  LEFT JOIN app_wf1_weather.firecentre_vw fc ON fc.fire_zone_org_unit_identifier = fire_centre_org_unit_ident\r\n  LEFT JOIN app_wf1_weather.firezone_vw fz ON fz.fire_zone_org_unit_identifier = zone_org_unit_identifier\r\n  LEFT JOIN app_wf1_weather.weather_station_owner wso ON wso.weather_station_owner_guid = ws.weather_station_owner_guid\r\n  LEFT JOIN app_wf1_weather.weather_zone wz ON wz.weather_zone = ws.weather_zone"
+            }
+          },
+          "changeDataSettings": {
+            "readMethod": "SnapshotPlusIncremental",
+            "columns": [
+              {
+                "name": "LAST_UPDATED_TIMESTAMP_MSEC",
+                "type": "Decimal",
+                "physicalType": "NUMBER"
+              }
+            ],
+            "nullWatermarkBehavior": "Skip"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "upsertSettings": {
+            "keys": [
+              "WEATHER_STATION_GUID"
+            ]
+          },
+          "writeBehavior": "Upsert",
+          "datasetSettings": {
+            "schema": "dbo",
+            "table": "WEATHER_STATION"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator",
+          "mappings": [
+            {
+              "source": {
+                "name": "WEATHER_STATION_GUID",
+                "type": "Byte[]",
+                "physicalType": "raw"
+              },
+              "destination": {
+                "name": "WEATHER_STATION_GUID",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "STATION_STATUS_CODE",
+                "type": "String",
+                "physicalType": "varchar2",
+                "length": "10",
+                "unit": "BYTE"
+              },
+              "destination": {
+                "name": "STATION_STATUS_CODE",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "STATION_STATUS_DESC",
+                "type": "String",
+                "physicalType": "varchar2",
+                "length": "200",
+                "unit": "BYTE"
+              },
+              "destination": {
+                "name": "STATION_STATUS_DESC",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "STATION_CODE",
+                "type": "Double",
+                "physicalType": "number",
+                "scale": 0,
+                "precision": 10
+              },
+              "destination": {
+                "name": "STATION_CODE",
+                "physicalType": "long"
+              }
+            },
+            {
+              "source": {
+                "name": "STATION_ACRONYM",
+                "type": "String",
+                "physicalType": "varchar2",
+                "length": "5",
+                "unit": "BYTE"
+              },
+              "destination": {
+                "name": "STATION_ACRONYM",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "STATION_NAME",
+                "type": "String",
+                "physicalType": "varchar2",
+                "length": "50",
+                "unit": "BYTE"
+              },
+              "destination": {
+                "name": "STATION_NAME",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "STATION_COMMENT",
+                "type": "String",
+                "physicalType": "varchar2",
+                "length": "2000",
+                "unit": "BYTE"
+              },
+              "destination": {
+                "name": "STATION_COMMENT",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "CRD_STATION_NAME",
+                "type": "String",
+                "physicalType": "varchar2",
+                "length": "255",
+                "unit": "BYTE"
+              },
+              "destination": {
+                "name": "CRD_STATION_NAME",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "STATION_RANKING",
+                "type": "Double",
+                "physicalType": "number",
+                "scale": 0,
+                "precision": 2
+              },
+              "destination": {
+                "name": "STATION_RANKING",
+                "physicalType": "short"
+              }
+            },
+            {
+              "source": {
+                "name": "STATION_ACCESS_TYPE_CODE",
+                "type": "String",
+                "physicalType": "varchar2",
+                "length": "10",
+                "unit": "BYTE"
+              },
+              "destination": {
+                "name": "STATION_ACCESS_TYPE_CODE",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "STATION_ACCESS_TYPE_DESC",
+                "type": "String",
+                "physicalType": "varchar2",
+                "length": "200",
+                "unit": "BYTE"
+              },
+              "destination": {
+                "name": "STATION_ACCESS_TYPE_DESC",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "SITE_TYPE_CODE",
+                "type": "String",
+                "physicalType": "varchar2",
+                "length": "10",
+                "unit": "BYTE"
+              },
+              "destination": {
+                "name": "SITE_TYPE_CODE",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "SITE_TYPE_DESC",
+                "type": "String",
+                "physicalType": "varchar2",
+                "length": "200",
+                "unit": "BYTE"
+              },
+              "destination": {
+                "name": "SITE_TYPE_DESC",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "INFLUENCING_ASPECT_CODE",
+                "type": "String",
+                "physicalType": "varchar2",
+                "length": "10",
+                "unit": "BYTE"
+              },
+              "destination": {
+                "name": "INFLUENCING_ASPECT_CODE",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "INFLUENCING_ASPECT_DESC",
+                "type": "String",
+                "physicalType": "varchar2",
+                "length": "200",
+                "unit": "BYTE"
+              },
+              "destination": {
+                "name": "INFLUENCING_ASPECT_DESC",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "WEATHER_STATION_OWNER_GUID",
+                "type": "Byte[]",
+                "physicalType": "raw"
+              },
+              "destination": {
+                "name": "WEATHER_STATION_OWNER_GUID",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "OWNER_NAME",
+                "type": "String",
+                "physicalType": "varchar2",
+                "length": "250",
+                "unit": "BYTE"
+              },
+              "destination": {
+                "name": "OWNER_NAME",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "OWNER_DISPLAY_NAME",
+                "type": "String",
+                "physicalType": "varchar2",
+                "length": "250",
+                "unit": "BYTE"
+              },
+              "destination": {
+                "name": "OWNER_DISPLAY_NAME",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "OWNER_COMMENT",
+                "type": "String",
+                "physicalType": "varchar2",
+                "length": "4000",
+                "unit": "BYTE"
+              },
+              "destination": {
+                "name": "OWNER_COMMENT",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "DATA_LOGGER_TYPE_CODE",
+                "type": "String",
+                "physicalType": "varchar2",
+                "length": "10",
+                "unit": "BYTE"
+              },
+              "destination": {
+                "name": "DATA_LOGGER_TYPE_CODE",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "DATA_LOGGER_TYPE_DESC",
+                "type": "String",
+                "physicalType": "varchar2",
+                "length": "200",
+                "unit": "BYTE"
+              },
+              "destination": {
+                "name": "DATA_LOGGER_TYPE_DESC",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "WEATHER_ZONE",
+                "type": "Double",
+                "physicalType": "number",
+                "scale": 0,
+                "precision": 3
+              },
+              "destination": {
+                "name": "WEATHER_ZONE",
+                "physicalType": "short"
+              }
+            },
+            {
+              "source": {
+                "name": "WEATHER_ZONE_DESC",
+                "type": "String",
+                "physicalType": "varchar2",
+                "length": "100",
+                "unit": "BYTE"
+              },
+              "destination": {
+                "name": "WEATHER_ZONE_DESC",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "DANGER_REGION",
+                "type": "Double",
+                "physicalType": "number",
+                "scale": 0,
+                "precision": 3
+              },
+              "destination": {
+                "name": "DANGER_REGION",
+                "physicalType": "short"
+              }
+            },
+            {
+              "source": {
+                "name": "STATION_ACCESS_DESCRIPTION",
+                "type": "String",
+                "physicalType": "varchar2",
+                "length": "4000",
+                "unit": "BYTE"
+              },
+              "destination": {
+                "name": "STATION_ACCESS_DESCRIPTION",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "FIRE_CENTRE_ORG_UNIT_IDENT",
+                "type": "Double",
+                "physicalType": "number",
+                "scale": 0,
+                "precision": 10
+              },
+              "destination": {
+                "name": "FIRE_CENTRE_ORG_UNIT_IDENT",
+                "physicalType": "long"
+              }
+            },
+            {
+              "source": {
+                "name": "FIRE_CENTRE",
+                "type": "String",
+                "physicalType": "varchar2",
+                "length": "120",
+                "unit": "BYTE"
+              },
+              "destination": {
+                "name": "FIRE_CENTRE",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "ZONE_ORG_UNIT_IDENTIFIER",
+                "type": "Double",
+                "physicalType": "number",
+                "scale": 0,
+                "precision": 10
+              },
+              "destination": {
+                "name": "ZONE_ORG_UNIT_IDENTIFIER",
+                "physicalType": "long"
+              }
+            },
+            {
+              "source": {
+                "name": "FIRE_ZONE",
+                "type": "String",
+                "physicalType": "varchar2",
+                "length": "120",
+                "unit": "BYTE"
+              },
+              "destination": {
+                "name": "FIRE_ZONE",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "DATA_SOURCE",
+                "type": "String",
+                "physicalType": "varchar2",
+                "length": "10",
+                "unit": "BYTE"
+              },
+              "destination": {
+                "name": "DATA_SOURCE",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "INSTALLATION_TIMESTAMP_MSEC",
+                "type": "Double",
+                "physicalType": "number",
+                "scale": 0,
+                "precision": 19
+              },
+              "destination": {
+                "name": "INSTALLATION_TIMESTAMP_MSEC",
+                "physicalType": "decimal",
+                "scale": 0,
+                "precision": 19
+              }
+            },
+            {
+              "source": {
+                "name": "DECOMMISSION_TIMESTAMP_MSEC",
+                "type": "Double",
+                "physicalType": "number",
+                "scale": 0,
+                "precision": 19
+              },
+              "destination": {
+                "name": "DECOMMISSION_TIMESTAMP_MSEC",
+                "physicalType": "decimal",
+                "scale": 0,
+                "precision": 19
+              }
+            },
+            {
+              "source": {
+                "name": "HOURLY_IND",
+                "type": "String",
+                "physicalType": "varchar2",
+                "length": "1",
+                "unit": "BYTE"
+              },
+              "destination": {
+                "name": "HOURLY_IND",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "OVER_WINTER_PRECIP_ADJ_IND",
+                "type": "String",
+                "physicalType": "varchar2",
+                "length": "1",
+                "unit": "BYTE"
+              },
+              "destination": {
+                "name": "OVER_WINTER_PRECIP_ADJ_IND",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "PLUVIO_SNOW_GUAGE_IND",
+                "type": "String",
+                "physicalType": "varchar2",
+                "length": "1",
+                "unit": "BYTE"
+              },
+              "destination": {
+                "name": "PLUVIO_SNOW_GUAGE_IND",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "AUTO_UPDATE_LAT_LON_IND",
+                "type": "String",
+                "physicalType": "varchar2",
+                "length": "1",
+                "unit": "BYTE"
+              },
+              "destination": {
+                "name": "AUTO_UPDATE_LAT_LON_IND",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "LATITUDE",
+                "type": "Double",
+                "physicalType": "number",
+                "scale": 7,
+                "precision": 10
+              },
+              "destination": {
+                "name": "LATITUDE",
+                "physicalType": "double"
+              }
+            },
+            {
+              "source": {
+                "name": "LONGITUDE",
+                "type": "Double",
+                "physicalType": "number",
+                "scale": 7,
+                "precision": 10
+              },
+              "destination": {
+                "name": "LONGITUDE",
+                "physicalType": "double"
+              }
+            },
+            {
+              "source": {
+                "name": "ELEVATION_M",
+                "type": "Double",
+                "physicalType": "number",
+                "scale": 0,
+                "precision": 6
+              },
+              "destination": {
+                "name": "ELEVATION_M",
+                "physicalType": "integer"
+              }
+            },
+            {
+              "source": {
+                "name": "INFLUENCING_SLOPE",
+                "type": "Double",
+                "physicalType": "number",
+                "scale": 0,
+                "precision": 3
+              },
+              "destination": {
+                "name": "INFLUENCING_SLOPE",
+                "physicalType": "short"
+              }
+            },
+            {
+              "source": {
+                "name": "SURFACE_TYPE_CODE",
+                "type": "String",
+                "physicalType": "varchar2",
+                "length": "10",
+                "unit": "BYTE"
+              },
+              "destination": {
+                "name": "SURFACE_TYPE_CODE",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "SURFACE_TYPE_DESC",
+                "type": "String",
+                "physicalType": "varchar2",
+                "length": "200",
+                "unit": "BYTE"
+              },
+              "destination": {
+                "name": "SURFACE_TYPE_DESC",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "WINDSPEED_ADJUSTMENT_HEIGHT",
+                "type": "String",
+                "physicalType": "varchar2",
+                "length": "10",
+                "unit": "BYTE"
+              },
+              "destination": {
+                "name": "WINDSPEED_ADJUSTMENT_HEIGHT",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "WINDSPEED_ADJUSTMENT_ROUGHNESS",
+                "type": "Double",
+                "physicalType": "number",
+                "scale": 2,
+                "precision": 5
+              },
+              "destination": {
+                "name": "WINDSPEED_ADJUSTMENT_ROUGHNESS",
+                "physicalType": "float"
+              }
+            },
+            {
+              "source": {
+                "name": "ECCC_FILE_BASE_URL_TEMPLATE",
+                "type": "String",
+                "physicalType": "varchar2",
+                "length": "1000",
+                "unit": "BYTE"
+              },
+              "destination": {
+                "name": "ECCC_FILE_BASE_URL_TEMPLATE",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "LAST_PROCESSED_SOURCE_TIME",
+                "type": "String",
+                "physicalType": "varchar2",
+                "length": "50",
+                "unit": "BYTE"
+              },
+              "destination": {
+                "name": "LAST_PROCESSED_SOURCE_TIME",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "LAST_UPDATED_TIMESTAMP_MSEC",
+                "type": "Double",
+                "physicalType": "number",
+                "scale": 0,
+                "precision": 19
+              },
+              "destination": {
+                "name": "LAST_UPDATED_TIMESTAMP_MSEC",
+                "physicalType": "decimal",
+                "scale": 0,
+                "precision": 19
+              }
+            },
+            {
+              "source": {
+                "name": "CREATE_USER",
+                "type": "String",
+                "physicalType": "varchar2",
+                "length": "64",
+                "unit": "BYTE"
+              },
+              "destination": {
+                "name": "CREATE_USER",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "CREATE_DATE",
+                "type": "DateTime",
+                "physicalType": "date"
+              },
+              "destination": {
+                "name": "CREATE_DATE",
+                "physicalType": "timestamp"
+              }
+            },
+            {
+              "source": {
+                "name": "UPDATE_USER",
+                "type": "String",
+                "physicalType": "varchar2",
+                "length": "64",
+                "unit": "BYTE"
+              },
+              "destination": {
+                "name": "UPDATE_USER",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "UPDATE_DATE",
+                "type": "DateTime",
+                "physicalType": "date"
+              },
+              "destination": {
+                "name": "UPDATE_DATE",
+                "physicalType": "timestamp"
+              }
+            }
+          ]
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    }
+  ]
+}

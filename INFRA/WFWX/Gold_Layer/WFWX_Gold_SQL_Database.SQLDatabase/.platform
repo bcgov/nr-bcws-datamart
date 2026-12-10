@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SQLDatabase",
+    "displayName": "WFWX_Gold_SQL_Database"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "e906db6a-ca42-94c2-4197-1f53826a9d7d"
+  }
+}

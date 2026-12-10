@@ -1,0 +1,2137 @@
+{
+  "properties": {
+    "jobMode": "Batch",
+    "source": {
+      "type": "OracleTable",
+      "connectionSettings": {
+        "type": "Oracle",
+        "externalReferences": {
+          "connection": "c1f5dd3a-d68d-454e-a994-439f3d4cdb89"
+        }
+      }
+    },
+    "destination": {
+      "type": "LakehouseTable",
+      "connectionSettings": {
+        "type": "Lakehouse",
+        "typeProperties": {
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "artifactId": "97d035da-d0db-88a8-4f81-64389ba5f667",
+          "rootFolder": "Tables"
+        }
+      }
+    },
+    "policy": {
+      "timeout": "0.12:00:00",
+      "retry": 0
+    }
+  },
+  "activities": [
+    {
+      "id": "7eaaa6ee-144e-47c6-8384-4ba73a4d4e05",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "APP_WF1_ORG",
+            "table": "FIRE_CENTRE_CODE_VW"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "dbo",
+            "table": "FIRE_CENTRE_CODE_VW"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator",
+          "mappings": [
+            {
+              "source": {
+                "name": "FIRE_CENTRE_CODE",
+                "type": "Double",
+                "physicalType": "number"
+              },
+              "destination": {
+                "name": "FIRE_CENTRE_CODE",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "FIRE_CENTRE_CODE_VW",
+                "type": "Double",
+                "physicalType": "number"
+              },
+              "destination": {
+                "name": "FIRE_CENTRE_CODE_VW",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "DESCRIPTION",
+                "type": "String",
+                "physicalType": "varchar2",
+                "length": "120",
+                "unit": "BYTE"
+              },
+              "destination": {
+                "name": "DESCRIPTION",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "DISPLAY_ORDER",
+                "type": "Double",
+                "physicalType": "number"
+              },
+              "destination": {
+                "name": "DISPLAY_ORDER",
+                "physicalType": "long"
+              }
+            },
+            {
+              "source": {
+                "name": "EFFECTIVE_DATE",
+                "type": "DateTime",
+                "physicalType": "date"
+              },
+              "destination": {
+                "name": "EFFECTIVE_DATE",
+                "physicalType": "timestamp"
+              }
+            },
+            {
+              "source": {
+                "name": "EXPIRY_DATE",
+                "type": "DateTime",
+                "physicalType": "date"
+              },
+              "destination": {
+                "name": "EXPIRY_DATE",
+                "physicalType": "timestamp"
+              }
+            },
+            {
+              "source": {
+                "name": "REVISION_COUNT",
+                "type": "Double",
+                "physicalType": "number"
+              },
+              "destination": {
+                "name": "REVISION_COUNT",
+                "physicalType": "long"
+              }
+            },
+            {
+              "source": {
+                "name": "CREATE_USER",
+                "type": "String",
+                "physicalType": "varchar2",
+                "length": "64",
+                "unit": "BYTE"
+              },
+              "destination": {
+                "name": "CREATE_USER",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "CREATE_DATE",
+                "type": "DateTime",
+                "physicalType": "date"
+              },
+              "destination": {
+                "name": "CREATE_DATE",
+                "physicalType": "timestamp"
+              }
+            },
+            {
+              "source": {
+                "name": "UPDATE_USER",
+                "type": "String",
+                "physicalType": "varchar2",
+                "length": "64",
+                "unit": "BYTE"
+              },
+              "destination": {
+                "name": "UPDATE_USER",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "UPDATE_DATE",
+                "type": "DateTime",
+                "physicalType": "date"
+              },
+              "destination": {
+                "name": "UPDATE_DATE",
+                "physicalType": "timestamp"
+              }
+            }
+          ]
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "1e5bbef7-fc2c-45a9-87bb-98d24c3e728d",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "APP_WF1_ORG",
+            "table": "FIRE_ZONE_CODE_VW"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "dbo",
+            "table": "FIRE_ZONE_CODE_VW"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator",
+          "mappings": [
+            {
+              "source": {
+                "name": "FIRE_ZONE_CODE",
+                "type": "Double",
+                "physicalType": "number"
+              },
+              "destination": {
+                "name": "FIRE_ZONE_CODE",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "FIRE_ZONE_CODE_VW",
+                "type": "Double",
+                "physicalType": "number"
+              },
+              "destination": {
+                "name": "FIRE_ZONE_CODE_VW",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "DESCRIPTION",
+                "type": "String",
+                "physicalType": "varchar2",
+                "length": "120",
+                "unit": "BYTE"
+              },
+              "destination": {
+                "name": "DESCRIPTION",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "FIRE_CENTRE_CODE",
+                "type": "Double",
+                "physicalType": "number"
+              },
+              "destination": {
+                "name": "FIRE_CENTRE_CODE",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "FIRE_CENTRE_CODE_VW",
+                "type": "Double",
+                "physicalType": "number"
+              },
+              "destination": {
+                "name": "FIRE_CENTRE_CODE_VW",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "DISPLAY_ORDER",
+                "type": "Double",
+                "physicalType": "number"
+              },
+              "destination": {
+                "name": "DISPLAY_ORDER",
+                "physicalType": "long"
+              }
+            },
+            {
+              "source": {
+                "name": "EFFECTIVE_DATE",
+                "type": "DateTime",
+                "physicalType": "date"
+              },
+              "destination": {
+                "name": "EFFECTIVE_DATE",
+                "physicalType": "timestamp"
+              }
+            },
+            {
+              "source": {
+                "name": "EXPIRY_DATE",
+                "type": "DateTime",
+                "physicalType": "date"
+              },
+              "destination": {
+                "name": "EXPIRY_DATE",
+                "physicalType": "timestamp"
+              }
+            },
+            {
+              "source": {
+                "name": "REVISION_COUNT",
+                "type": "Double",
+                "physicalType": "number"
+              },
+              "destination": {
+                "name": "REVISION_COUNT",
+                "physicalType": "long"
+              }
+            },
+            {
+              "source": {
+                "name": "CREATE_USER",
+                "type": "String",
+                "physicalType": "varchar2",
+                "length": "64",
+                "unit": "BYTE"
+              },
+              "destination": {
+                "name": "CREATE_USER",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "CREATE_DATE",
+                "type": "DateTime",
+                "physicalType": "date"
+              },
+              "destination": {
+                "name": "CREATE_DATE",
+                "physicalType": "timestamp"
+              }
+            },
+            {
+              "source": {
+                "name": "UPDATE_USER",
+                "type": "String",
+                "physicalType": "varchar2",
+                "length": "64",
+                "unit": "BYTE"
+              },
+              "destination": {
+                "name": "UPDATE_USER",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "UPDATE_DATE",
+                "type": "DateTime",
+                "physicalType": "date"
+              },
+              "destination": {
+                "name": "UPDATE_DATE",
+                "physicalType": "timestamp"
+              }
+            }
+          ]
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "ea954204-66f5-4c94-915a-cee16721fae3",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "APP_WF1_ORG",
+            "table": "FULL_ORG_UNIT_CURRENT_VW"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "dbo",
+            "table": "FULL_ORG_UNIT_CURRENT_VW"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "15e9127a-9ea1-4e3d-b8b0-1d0c662031d1",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "APP_WF1_ORG",
+            "table": "FULL_ORG_UNIT_RETIRED_VW"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "dbo",
+            "table": "FULL_ORG_UNIT_RETIRED_VW"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "1db8b8bc-47d2-4656-9a51-7e84d2339eb1",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "APP_WF1_ORG",
+            "table": "FULL_ORG_UNIT_VW"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "dbo",
+            "table": "FULL_ORG_UNIT_VW"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "f70ec9d3-02d5-4313-af42-a663f0a2678f",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "APP_WF1_ORG",
+            "table": "WILDFIRE_CONTACT_TYPE_CODE"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "dbo",
+            "table": "WILDFIRE_CONTACT_TYPE_CODE"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "7db3bd11-b5ac-434b-9218-a78c81ddb9bc",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "APP_WF1_ORG",
+            "table": "WILDFIRE_ORG_UNIT"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "dbo",
+            "table": "WILDFIRE_ORG_UNIT"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator",
+          "mappings": [
+            {
+              "source": {
+                "name": "WILDFIRE_ORG_UNIT_GUID",
+                "type": "Byte[]",
+                "physicalType": "raw"
+              },
+              "destination": {
+                "name": "WILDFIRE_ORG_UNIT_GUID",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "ORG_UNIT_IDENTIFIER",
+                "type": "Double",
+                "physicalType": "number",
+                "scale": 0,
+                "precision": 10
+              },
+              "destination": {
+                "name": "ORG_UNIT_IDENTIFIER",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "REVISION_COUNT",
+                "type": "Double",
+                "physicalType": "number",
+                "scale": 0,
+                "precision": 10
+              },
+              "destination": {
+                "name": "REVISION_COUNT",
+                "physicalType": "long"
+              }
+            },
+            {
+              "source": {
+                "name": "CREATE_USER",
+                "type": "String",
+                "physicalType": "varchar2",
+                "length": "64",
+                "unit": "BYTE"
+              },
+              "destination": {
+                "name": "CREATE_USER",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "CREATE_DATE",
+                "type": "DateTime",
+                "physicalType": "date"
+              },
+              "destination": {
+                "name": "CREATE_DATE",
+                "physicalType": "timestamp"
+              }
+            },
+            {
+              "source": {
+                "name": "UPDATE_USER",
+                "type": "String",
+                "physicalType": "varchar2",
+                "length": "64",
+                "unit": "BYTE"
+              },
+              "destination": {
+                "name": "UPDATE_USER",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "UPDATE_DATE",
+                "type": "DateTime",
+                "physicalType": "date"
+              },
+              "destination": {
+                "name": "UPDATE_DATE",
+                "physicalType": "timestamp"
+              }
+            }
+          ]
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "8c89ddf7-3e85-41bf-b161-a1b585513bd4",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "APP_WF1_ORG",
+            "table": "WILDFIRE_ORG_UNIT_AREA"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "dbo",
+            "table": "WILDFIRE_ORG_UNIT_AREA"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator",
+          "mappings": [
+            {
+              "source": {
+                "name": "WILDFIRE_ORG_UNIT_AREA_GUID",
+                "type": "Byte[]",
+                "physicalType": "raw"
+              },
+              "destination": {
+                "name": "WILDFIRE_ORG_UNIT_AREA_GUID",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "REVISION_COUNT",
+                "type": "Double",
+                "physicalType": "number",
+                "scale": 0,
+                "precision": 10
+              },
+              "destination": {
+                "name": "REVISION_COUNT",
+                "physicalType": "long"
+              }
+            },
+            {
+              "source": {
+                "name": "CREATE_USER",
+                "type": "String",
+                "physicalType": "varchar2",
+                "length": "64",
+                "unit": "BYTE"
+              },
+              "destination": {
+                "name": "CREATE_USER",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "CREATE_DATE",
+                "type": "DateTime",
+                "physicalType": "date"
+              },
+              "destination": {
+                "name": "CREATE_DATE",
+                "physicalType": "timestamp"
+              }
+            },
+            {
+              "source": {
+                "name": "UPDATE_USER",
+                "type": "String",
+                "physicalType": "varchar2",
+                "length": "64",
+                "unit": "BYTE"
+              },
+              "destination": {
+                "name": "UPDATE_USER",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "UPDATE_DATE",
+                "type": "DateTime",
+                "physicalType": "date"
+              },
+              "destination": {
+                "name": "UPDATE_DATE",
+                "physicalType": "timestamp"
+              }
+            }
+          ]
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "b9fd548d-0b95-4417-a255-e99829781905",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "APP_WF1_ORG",
+            "table": "WILDFIRE_ORG_UNIT_AREA_TP_CODE"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "dbo",
+            "table": "WILDFIRE_ORG_UNIT_AREA_TP_CODE"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "f12184a3-ad80-4849-8382-7c41446f86e8",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "APP_WF1_ORG",
+            "table": "WILDFIRE_ORG_UNIT_DETAIL"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "dbo",
+            "table": "WILDFIRE_ORG_UNIT_DETAIL"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator",
+          "mappings": [
+            {
+              "source": {
+                "name": "WILDFIRE_ORG_UNIT_DETAIL_GUID",
+                "type": "Byte[]",
+                "physicalType": "raw"
+              },
+              "destination": {
+                "name": "WILDFIRE_ORG_UNIT_DETAIL_GUID",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "WILDFIRE_ORG_UNIT_GUID",
+                "type": "Byte[]",
+                "physicalType": "raw"
+              },
+              "destination": {
+                "name": "WILDFIRE_ORG_UNIT_GUID",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "EFFECTIVE_DATE",
+                "type": "DateTime",
+                "physicalType": "date"
+              },
+              "destination": {
+                "name": "EFFECTIVE_DATE",
+                "physicalType": "timestamp"
+              }
+            },
+            {
+              "source": {
+                "name": "EXPIRY_DATE",
+                "type": "DateTime",
+                "physicalType": "date"
+              },
+              "destination": {
+                "name": "EXPIRY_DATE",
+                "physicalType": "timestamp"
+              }
+            },
+            {
+              "source": {
+                "name": "WILDFIRE_ORG_UNIT_TYPE_CODE",
+                "type": "String",
+                "physicalType": "varchar2",
+                "length": "10",
+                "unit": "BYTE"
+              },
+              "destination": {
+                "name": "WILDFIRE_ORG_UNIT_TYPE_CODE",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "WILDFIRE_ORG_UNIT_NAME",
+                "type": "String",
+                "physicalType": "varchar2",
+                "length": "120",
+                "unit": "BYTE"
+              },
+              "destination": {
+                "name": "WILDFIRE_ORG_UNIT_NAME",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "INTEGER_ALIAS",
+                "type": "Double",
+                "physicalType": "number",
+                "scale": 0,
+                "precision": 5
+              },
+              "destination": {
+                "name": "INTEGER_ALIAS",
+                "physicalType": "integer"
+              }
+            },
+            {
+              "source": {
+                "name": "CHARACTER_ALIAS",
+                "type": "String",
+                "physicalType": "varchar2",
+                "length": "10",
+                "unit": "BYTE"
+              },
+              "destination": {
+                "name": "CHARACTER_ALIAS",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "REVISION_COUNT",
+                "type": "Double",
+                "physicalType": "number",
+                "scale": 0,
+                "precision": 10
+              },
+              "destination": {
+                "name": "REVISION_COUNT",
+                "physicalType": "long"
+              }
+            },
+            {
+              "source": {
+                "name": "CREATE_USER",
+                "type": "String",
+                "physicalType": "varchar2",
+                "length": "64",
+                "unit": "BYTE"
+              },
+              "destination": {
+                "name": "CREATE_USER",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "CREATE_DATE",
+                "type": "DateTime",
+                "physicalType": "date"
+              },
+              "destination": {
+                "name": "CREATE_DATE",
+                "physicalType": "timestamp"
+              }
+            },
+            {
+              "source": {
+                "name": "UPDATE_USER",
+                "type": "String",
+                "physicalType": "varchar2",
+                "length": "64",
+                "unit": "BYTE"
+              },
+              "destination": {
+                "name": "UPDATE_USER",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "UPDATE_DATE",
+                "type": "DateTime",
+                "physicalType": "date"
+              },
+              "destination": {
+                "name": "UPDATE_DATE",
+                "physicalType": "timestamp"
+              }
+            }
+          ]
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "759e89f1-484e-48ea-9873-ddd0f5eaeb98",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "APP_WF1_ORG",
+            "table": "WILDFIRE_ORG_UNIT_EVENT"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "dbo",
+            "table": "WILDFIRE_ORG_UNIT_EVENT"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator",
+          "mappings": [
+            {
+              "source": {
+                "name": "WILDFIRE_ORG_UNIT_EVENT_GUID",
+                "type": "Byte[]",
+                "physicalType": "raw"
+              },
+              "destination": {
+                "name": "WILDFIRE_ORG_UNIT_EVENT_GUID",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "WILDFIRE_ORG_UNIT_EVENT_ID",
+                "type": "Double",
+                "physicalType": "number",
+                "scale": 0,
+                "precision": 6
+              },
+              "destination": {
+                "name": "WILDFIRE_ORG_UNIT_EVENT_ID",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "WILDFIRE_ORG_UNIT_EVNT_TP_CODE",
+                "type": "String",
+                "physicalType": "varchar2",
+                "length": "10",
+                "unit": "BYTE"
+              },
+              "destination": {
+                "name": "WILDFIRE_ORG_UNIT_EVNT_TP_CODE",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "PERTAIN_WILDFIRE_ORG_UNIT_GUID",
+                "type": "Byte[]",
+                "physicalType": "raw"
+              },
+              "destination": {
+                "name": "PERTAIN_WILDFIRE_ORG_UNIT_GUID",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "RELATED_WILDFIRE_ORG_UNIT_GUID",
+                "type": "Byte[]",
+                "physicalType": "raw"
+              },
+              "destination": {
+                "name": "RELATED_WILDFIRE_ORG_UNIT_GUID",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "EVENT_DATE",
+                "type": "DateTime",
+                "physicalType": "date"
+              },
+              "destination": {
+                "name": "EVENT_DATE",
+                "physicalType": "timestamp"
+              }
+            },
+            {
+              "source": {
+                "name": "REVISION_COUNT",
+                "type": "Double",
+                "physicalType": "number",
+                "scale": 0,
+                "precision": 10
+              },
+              "destination": {
+                "name": "REVISION_COUNT",
+                "physicalType": "long"
+              }
+            },
+            {
+              "source": {
+                "name": "CREATE_USER",
+                "type": "String",
+                "physicalType": "varchar2",
+                "length": "64",
+                "unit": "BYTE"
+              },
+              "destination": {
+                "name": "CREATE_USER",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "CREATE_DATE",
+                "type": "DateTime",
+                "physicalType": "date"
+              },
+              "destination": {
+                "name": "CREATE_DATE",
+                "physicalType": "timestamp"
+              }
+            },
+            {
+              "source": {
+                "name": "UPDATE_USER",
+                "type": "String",
+                "physicalType": "varchar2",
+                "length": "64",
+                "unit": "BYTE"
+              },
+              "destination": {
+                "name": "UPDATE_USER",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "UPDATE_DATE",
+                "type": "DateTime",
+                "physicalType": "date"
+              },
+              "destination": {
+                "name": "UPDATE_DATE",
+                "physicalType": "timestamp"
+              }
+            }
+          ]
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "51c4767e-89f5-414b-97d0-cb833ccda2b3",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "APP_WF1_ORG",
+            "table": "WILDFIRE_ORG_UNIT_EVNT_TP_CODE"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "dbo",
+            "table": "WILDFIRE_ORG_UNIT_EVNT_TP_CODE"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "19b6fc8b-aac2-466f-a116-201ad65feca8",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "APP_WF1_ORG",
+            "table": "WILDFIRE_ORG_UNIT_STRUCT"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "dbo",
+            "table": "WILDFIRE_ORG_UNIT_STRUCT"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator",
+          "mappings": [
+            {
+              "source": {
+                "name": "WILDFIRE_ORG_UNIT_STRUCT_GUID",
+                "type": "Byte[]",
+                "physicalType": "raw"
+              },
+              "destination": {
+                "name": "WILDFIRE_ORG_UNIT_STRUCT_GUID",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "REPORT_WILDFIRE_ORG_UNIT_GUID",
+                "type": "Byte[]",
+                "physicalType": "raw"
+              },
+              "destination": {
+                "name": "REPORT_WILDFIRE_ORG_UNIT_GUID",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "RESP_WILDFIRE_ORG_UNIT_GUID",
+                "type": "Byte[]",
+                "physicalType": "raw"
+              },
+              "destination": {
+                "name": "RESP_WILDFIRE_ORG_UNIT_GUID",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "EFFECTIVE_DATE",
+                "type": "DateTime",
+                "physicalType": "date"
+              },
+              "destination": {
+                "name": "EFFECTIVE_DATE",
+                "physicalType": "timestamp"
+              }
+            },
+            {
+              "source": {
+                "name": "EXPIRY_DATE",
+                "type": "DateTime",
+                "physicalType": "date"
+              },
+              "destination": {
+                "name": "EXPIRY_DATE",
+                "physicalType": "timestamp"
+              }
+            },
+            {
+              "source": {
+                "name": "REVISION_COUNT",
+                "type": "Double",
+                "physicalType": "number",
+                "scale": 0,
+                "precision": 10
+              },
+              "destination": {
+                "name": "REVISION_COUNT",
+                "physicalType": "long"
+              }
+            },
+            {
+              "source": {
+                "name": "CREATE_USER",
+                "type": "String",
+                "physicalType": "varchar2",
+                "length": "64",
+                "unit": "BYTE"
+              },
+              "destination": {
+                "name": "CREATE_USER",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "CREATE_DATE",
+                "type": "DateTime",
+                "physicalType": "date"
+              },
+              "destination": {
+                "name": "CREATE_DATE",
+                "physicalType": "timestamp"
+              }
+            },
+            {
+              "source": {
+                "name": "UPDATE_USER",
+                "type": "String",
+                "physicalType": "varchar2",
+                "length": "64",
+                "unit": "BYTE"
+              },
+              "destination": {
+                "name": "UPDATE_USER",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "UPDATE_DATE",
+                "type": "DateTime",
+                "physicalType": "date"
+              },
+              "destination": {
+                "name": "UPDATE_DATE",
+                "physicalType": "timestamp"
+              }
+            }
+          ]
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "5cc05cd6-ac2f-4bfb-921d-4fa947da30be",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "APP_WF1_ORG",
+            "table": "WILDFIRE_ORG_UNIT_TYPE_CODE"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "dbo",
+            "table": "WILDFIRE_ORG_UNIT_TYPE_CODE"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "d13fb1d2-c79a-4947-ab9f-9f45ac13c3bd",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "APP_WF1_ORG",
+            "table": "WILDFIRE_OU_LOC_ADDR_XREF"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "dbo",
+            "table": "WILDFIRE_OU_LOC_ADDR_XREF"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator",
+          "mappings": [
+            {
+              "source": {
+                "name": "WILDFIRE_OU_LOC_ADDR_XREF_GUID",
+                "type": "Byte[]",
+                "physicalType": "raw"
+              },
+              "destination": {
+                "name": "WILDFIRE_OU_LOC_ADDR_XREF_GUID",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "WILDFIRE_OU_LOCATION_GUID",
+                "type": "Byte[]",
+                "physicalType": "raw"
+              },
+              "destination": {
+                "name": "WILDFIRE_OU_LOCATION_GUID",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "WILDFIRE_OU_LOC_ADDRESS_GUID",
+                "type": "Byte[]",
+                "physicalType": "raw"
+              },
+              "destination": {
+                "name": "WILDFIRE_OU_LOC_ADDRESS_GUID",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "EFFECTIVE_DATE",
+                "type": "DateTime",
+                "physicalType": "date"
+              },
+              "destination": {
+                "name": "EFFECTIVE_DATE",
+                "physicalType": "timestamp"
+              }
+            },
+            {
+              "source": {
+                "name": "EXPIRY_DATE",
+                "type": "DateTime",
+                "physicalType": "date"
+              },
+              "destination": {
+                "name": "EXPIRY_DATE",
+                "physicalType": "timestamp"
+              }
+            },
+            {
+              "source": {
+                "name": "REVISION_COUNT",
+                "type": "Double",
+                "physicalType": "number",
+                "scale": 0,
+                "precision": 10
+              },
+              "destination": {
+                "name": "REVISION_COUNT",
+                "physicalType": "long"
+              }
+            },
+            {
+              "source": {
+                "name": "CREATE_USER",
+                "type": "String",
+                "physicalType": "varchar2",
+                "length": "64",
+                "unit": "BYTE"
+              },
+              "destination": {
+                "name": "CREATE_USER",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "CREATE_DATE",
+                "type": "DateTime",
+                "physicalType": "date"
+              },
+              "destination": {
+                "name": "CREATE_DATE",
+                "physicalType": "timestamp"
+              }
+            },
+            {
+              "source": {
+                "name": "UPDATE_USER",
+                "type": "String",
+                "physicalType": "varchar2",
+                "length": "64",
+                "unit": "BYTE"
+              },
+              "destination": {
+                "name": "UPDATE_USER",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "UPDATE_DATE",
+                "type": "DateTime",
+                "physicalType": "date"
+              },
+              "destination": {
+                "name": "UPDATE_DATE",
+                "physicalType": "timestamp"
+              }
+            }
+          ]
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "b65b7e64-5c3e-42e3-9f46-cd992a78becf",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "APP_WF1_ORG",
+            "table": "WILDFIRE_OU_LOC_ADDRESS"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "dbo",
+            "table": "WILDFIRE_OU_LOC_ADDRESS"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator",
+          "mappings": [
+            {
+              "source": {
+                "name": "WILDFIRE_OU_LOC_ADDRESS_GUID",
+                "type": "Byte[]",
+                "physicalType": "raw"
+              },
+              "destination": {
+                "name": "WILDFIRE_OU_LOC_ADDRESS_GUID",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "ADDRESS_1",
+                "type": "String",
+                "physicalType": "varchar2",
+                "length": "40",
+                "unit": "BYTE"
+              },
+              "destination": {
+                "name": "ADDRESS_1",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "ADDRESS_2",
+                "type": "String",
+                "physicalType": "varchar2",
+                "length": "40",
+                "unit": "BYTE"
+              },
+              "destination": {
+                "name": "ADDRESS_2",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "ADDRESS_3",
+                "type": "String",
+                "physicalType": "varchar2",
+                "length": "40",
+                "unit": "BYTE"
+              },
+              "destination": {
+                "name": "ADDRESS_3",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "CITY",
+                "type": "String",
+                "physicalType": "varchar2",
+                "length": "30",
+                "unit": "BYTE"
+              },
+              "destination": {
+                "name": "CITY",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "POSTAL_ZIP_CODE",
+                "type": "String",
+                "physicalType": "varchar2",
+                "length": "10",
+                "unit": "BYTE"
+              },
+              "destination": {
+                "name": "POSTAL_ZIP_CODE",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "PROVINCE_STATE",
+                "type": "String",
+                "physicalType": "varchar2",
+                "length": "50",
+                "unit": "BYTE"
+              },
+              "destination": {
+                "name": "PROVINCE_STATE",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "COUNTRY",
+                "type": "String",
+                "physicalType": "varchar2",
+                "length": "100",
+                "unit": "BYTE"
+              },
+              "destination": {
+                "name": "COUNTRY",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "REVISION_COUNT",
+                "type": "Double",
+                "physicalType": "number",
+                "scale": 0,
+                "precision": 10
+              },
+              "destination": {
+                "name": "REVISION_COUNT",
+                "physicalType": "long"
+              }
+            },
+            {
+              "source": {
+                "name": "CREATE_USER",
+                "type": "String",
+                "physicalType": "varchar2",
+                "length": "64",
+                "unit": "BYTE"
+              },
+              "destination": {
+                "name": "CREATE_USER",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "CREATE_DATE",
+                "type": "DateTime",
+                "physicalType": "date"
+              },
+              "destination": {
+                "name": "CREATE_DATE",
+                "physicalType": "timestamp"
+              }
+            },
+            {
+              "source": {
+                "name": "UPDATE_USER",
+                "type": "String",
+                "physicalType": "varchar2",
+                "length": "64",
+                "unit": "BYTE"
+              },
+              "destination": {
+                "name": "UPDATE_USER",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "UPDATE_DATE",
+                "type": "DateTime",
+                "physicalType": "date"
+              },
+              "destination": {
+                "name": "UPDATE_DATE",
+                "physicalType": "timestamp"
+              }
+            }
+          ]
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "bad624f2-4663-4943-acfa-aa6ce04d3304",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "APP_WF1_ORG",
+            "table": "WILDFIRE_OU_LOC_CNTCT_DTL"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "dbo",
+            "table": "WILDFIRE_OU_LOC_CNTCT_DTL"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator",
+          "mappings": [
+            {
+              "source": {
+                "name": "WILDFIRE_OU_LOC_CNTCT_DTL_GUID",
+                "type": "Byte[]",
+                "physicalType": "raw"
+              },
+              "destination": {
+                "name": "WILDFIRE_OU_LOC_CNTCT_DTL_GUID",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "WILDFIRE_OU_LOCATION_GUID",
+                "type": "Byte[]",
+                "physicalType": "raw"
+              },
+              "destination": {
+                "name": "WILDFIRE_OU_LOCATION_GUID",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "WILDFIRE_CONTACT_TYPE_CODE",
+                "type": "String",
+                "physicalType": "varchar2",
+                "length": "10",
+                "unit": "BYTE"
+              },
+              "destination": {
+                "name": "WILDFIRE_CONTACT_TYPE_CODE",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "WILDFIRE_OU_LOC_CONTACT_GUID",
+                "type": "Byte[]",
+                "physicalType": "raw"
+              },
+              "destination": {
+                "name": "WILDFIRE_OU_LOC_CONTACT_GUID",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "EFFECTIVE_DATE",
+                "type": "DateTime",
+                "physicalType": "date"
+              },
+              "destination": {
+                "name": "EFFECTIVE_DATE",
+                "physicalType": "timestamp"
+              }
+            },
+            {
+              "source": {
+                "name": "EXPIRY_DATE",
+                "type": "DateTime",
+                "physicalType": "date"
+              },
+              "destination": {
+                "name": "EXPIRY_DATE",
+                "physicalType": "timestamp"
+              }
+            },
+            {
+              "source": {
+                "name": "CONTACT_DETAIL",
+                "type": "String",
+                "physicalType": "varchar2",
+                "length": "300",
+                "unit": "BYTE"
+              },
+              "destination": {
+                "name": "CONTACT_DETAIL",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "REVISION_COUNT",
+                "type": "Double",
+                "physicalType": "number",
+                "scale": 0,
+                "precision": 10
+              },
+              "destination": {
+                "name": "REVISION_COUNT",
+                "physicalType": "long"
+              }
+            },
+            {
+              "source": {
+                "name": "CREATE_USER",
+                "type": "String",
+                "physicalType": "varchar2",
+                "length": "64",
+                "unit": "BYTE"
+              },
+              "destination": {
+                "name": "CREATE_USER",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "CREATE_DATE",
+                "type": "DateTime",
+                "physicalType": "date"
+              },
+              "destination": {
+                "name": "CREATE_DATE",
+                "physicalType": "timestamp"
+              }
+            },
+            {
+              "source": {
+                "name": "UPDATE_USER",
+                "type": "String",
+                "physicalType": "varchar2",
+                "length": "64",
+                "unit": "BYTE"
+              },
+              "destination": {
+                "name": "UPDATE_USER",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "UPDATE_DATE",
+                "type": "DateTime",
+                "physicalType": "date"
+              },
+              "destination": {
+                "name": "UPDATE_DATE",
+                "physicalType": "timestamp"
+              }
+            }
+          ]
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "7a45658e-f807-477b-8d65-d3a3df34c26e",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "APP_WF1_ORG",
+            "table": "WILDFIRE_OU_LOC_CONTACT"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "dbo",
+            "table": "WILDFIRE_OU_LOC_CONTACT"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator",
+          "mappings": [
+            {
+              "source": {
+                "name": "WILDFIRE_OU_LOC_CONTACT_GUID",
+                "type": "Byte[]",
+                "physicalType": "raw"
+              },
+              "destination": {
+                "name": "WILDFIRE_OU_LOC_CONTACT_GUID",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "REVISION_COUNT",
+                "type": "Double",
+                "physicalType": "number",
+                "scale": 0,
+                "precision": 10
+              },
+              "destination": {
+                "name": "REVISION_COUNT",
+                "physicalType": "long"
+              }
+            },
+            {
+              "source": {
+                "name": "CREATE_USER",
+                "type": "String",
+                "physicalType": "varchar2",
+                "length": "64",
+                "unit": "BYTE"
+              },
+              "destination": {
+                "name": "CREATE_USER",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "CREATE_DATE",
+                "type": "DateTime",
+                "physicalType": "date"
+              },
+              "destination": {
+                "name": "CREATE_DATE",
+                "physicalType": "timestamp"
+              }
+            },
+            {
+              "source": {
+                "name": "UPDATE_USER",
+                "type": "String",
+                "physicalType": "varchar2",
+                "length": "64",
+                "unit": "BYTE"
+              },
+              "destination": {
+                "name": "UPDATE_USER",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "UPDATE_DATE",
+                "type": "DateTime",
+                "physicalType": "date"
+              },
+              "destination": {
+                "name": "UPDATE_DATE",
+                "physicalType": "timestamp"
+              }
+            }
+          ]
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "befdbea3-276d-4221-a931-d715cdd86db5",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "APP_WF1_ORG",
+            "table": "WILDFIRE_OU_LOC_TYPE_CODE"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "dbo",
+            "table": "WILDFIRE_OU_LOC_TYPE_CODE"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "043fadd6-6c23-44f7-8a22-14d69732bbf0",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "APP_WF1_ORG",
+            "table": "WILDFIRE_OU_LOCATION"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "dbo",
+            "table": "WILDFIRE_OU_LOCATION"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator",
+          "mappings": [
+            {
+              "source": {
+                "name": "WILDFIRE_OU_LOCATION_GUID",
+                "type": "Byte[]",
+                "physicalType": "raw"
+              },
+              "destination": {
+                "name": "WILDFIRE_OU_LOCATION_GUID",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "REVISION_COUNT",
+                "type": "Double",
+                "physicalType": "number",
+                "scale": 0,
+                "precision": 10
+              },
+              "destination": {
+                "name": "REVISION_COUNT",
+                "physicalType": "long"
+              }
+            },
+            {
+              "source": {
+                "name": "CREATE_USER",
+                "type": "String",
+                "physicalType": "varchar2",
+                "length": "64",
+                "unit": "BYTE"
+              },
+              "destination": {
+                "name": "CREATE_USER",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "CREATE_DATE",
+                "type": "DateTime",
+                "physicalType": "date"
+              },
+              "destination": {
+                "name": "CREATE_DATE",
+                "physicalType": "timestamp"
+              }
+            },
+            {
+              "source": {
+                "name": "UPDATE_USER",
+                "type": "String",
+                "physicalType": "varchar2",
+                "length": "64",
+                "unit": "BYTE"
+              },
+              "destination": {
+                "name": "UPDATE_USER",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "UPDATE_DATE",
+                "type": "DateTime",
+                "physicalType": "date"
+              },
+              "destination": {
+                "name": "UPDATE_DATE",
+                "physicalType": "timestamp"
+              }
+            }
+          ]
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    }
+  ]
+}

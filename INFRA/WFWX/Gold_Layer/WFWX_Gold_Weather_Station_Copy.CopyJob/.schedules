@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/schedules/1.0.0/schema.json",
+  "schedules": [
+    {
+      "enabled": true,
+      "enabledControlType": "UserEnabled",
+      "jobType": "Execute",
+      "configuration": {
+        "type": "Cron",
+        "startDateTime": "2026-11-06T15:18:17.966",
+        "endDateTime": "9999-01-01T07:00:00",
+        "localTimeZoneId": "Pacific Standard Time",
+        "interval": 60
+      }
+    }
+  ]
+}

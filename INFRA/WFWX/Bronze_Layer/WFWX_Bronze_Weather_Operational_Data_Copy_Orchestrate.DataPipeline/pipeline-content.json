@@ -1,0 +1,27 @@
+{
+  "properties": {
+    "activities": [
+      {
+        "type": "InvokeCopyJob",
+        "typeProperties": {
+          "copyJobId": "6ae0a32b-b9a7-a151-42ee-bc7b1831dcbc",
+          "workspaceId": "00000000-0000-0000-0000-000000000000"
+        },
+        "externalReferences": {
+          "connection": "78fb3044-a28c-420f-96f9-9a7b297c8fd5"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 3,
+          "retryIntervalInSeconds": 60,
+          "secureInput": false,
+          "secureOutput": false,
+          "exponentialRetry": true,
+          "maxRetryIntervalInSeconds": 3600
+        },
+        "name": "Orchestrate_Weather_Data_Copy",
+        "dependsOn": []
+      }
+    ]
+  }
+}

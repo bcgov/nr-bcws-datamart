@@ -1,0 +1,1519 @@
+{
+  "properties": {
+    "jobMode": "CDC",
+    "fullLoadBehavior": "Truncate",
+    "source": {
+      "type": "OracleTable",
+      "connectionSettings": {
+        "type": "Oracle",
+        "externalReferences": {
+          "connection": "19125855-6ea7-4acf-bdf8-6ddb76d6f4bb"
+        }
+      }
+    },
+    "destination": {
+      "type": "LakehouseTable",
+      "connectionSettings": {
+        "type": "Lakehouse",
+        "typeProperties": {
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "artifactId": "05e93564-142c-b980-4c7b-65ffe7fa1084",
+          "rootFolder": "Tables"
+        }
+      }
+    },
+    "policy": {
+      "timeout": "0.12:00:00",
+      "retry": 0
+    }
+  },
+  "activities": [
+    {
+      "id": "9bf0362a-ee61-4c4a-bf96-79037772188d",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "APP_WF1_WEATHER",
+            "table": "ANCIL_WEATHER_MEAS_HIST"
+          },
+          "changeDataSettings": {
+            "readMethod": "SnapshotPlusIncremental",
+            "columns": [
+              {
+                "name": "LAST_UPDATED_TIMESTAMP_MSEC",
+                "type": "Decimal",
+                "physicalType": "NUMBER"
+              }
+            ],
+            "nullWatermarkBehavior": "Skip"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "upsertSettings": {
+            "keys": [
+              "ANCIL_WEATHER_MEAS_HIST_GUID"
+            ]
+          },
+          "writeBehavior": "Upsert",
+          "datasetSettings": {
+            "schema": "dbo",
+            "table": "ANCIL_WEATHER_MEAS_HIST"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator",
+          "mappings": [
+            {
+              "source": {
+                "name": "ANCIL_WEATHER_MEAS_HIST_GUID",
+                "type": "Byte[]",
+                "physicalType": "raw"
+              },
+              "destination": {
+                "name": "ANCIL_WEATHER_MEAS_HIST_GUID",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "WEATHER_STATION_GUID",
+                "type": "Byte[]",
+                "physicalType": "raw"
+              },
+              "destination": {
+                "name": "WEATHER_STATION_GUID",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "WEATHER_TIMESTAMP_MSEC",
+                "type": "Double",
+                "physicalType": "number",
+                "scale": 0,
+                "precision": 19
+              },
+              "destination": {
+                "name": "WEATHER_TIMESTAMP_MSEC",
+                "physicalType": "decimal",
+                "scale": 0,
+                "precision": 19
+              }
+            },
+            {
+              "source": {
+                "name": "BAROMETRIC_PRESSURE",
+                "type": "Double",
+                "physicalType": "number",
+                "scale": 3,
+                "precision": 9
+              },
+              "destination": {
+                "name": "BAROMETRIC_PRESSURE",
+                "physicalType": "double"
+              }
+            },
+            {
+              "source": {
+                "name": "BATTERY_SUPPLY_VOLTAGE",
+                "type": "Double",
+                "physicalType": "number",
+                "scale": 3,
+                "precision": 9
+              },
+              "destination": {
+                "name": "BATTERY_SUPPLY_VOLTAGE",
+                "physicalType": "double"
+              }
+            },
+            {
+              "source": {
+                "name": "BATTERY_SUPPLY_CURRENT",
+                "type": "Double",
+                "physicalType": "number",
+                "scale": 3,
+                "precision": 9
+              },
+              "destination": {
+                "name": "BATTERY_SUPPLY_CURRENT",
+                "physicalType": "double"
+              }
+            },
+            {
+              "source": {
+                "name": "FUEL_STICK_MOISTURE",
+                "type": "Double",
+                "physicalType": "number",
+                "scale": 3,
+                "precision": 9
+              },
+              "destination": {
+                "name": "FUEL_STICK_MOISTURE",
+                "physicalType": "double"
+              }
+            },
+            {
+              "source": {
+                "name": "FUEL_STICK_TEMPERATURE",
+                "type": "Double",
+                "physicalType": "number",
+                "scale": 3,
+                "precision": 9
+              },
+              "destination": {
+                "name": "FUEL_STICK_TEMPERATURE",
+                "physicalType": "double"
+              }
+            },
+            {
+              "source": {
+                "name": "RN_1_PLUVIO_1",
+                "type": "Double",
+                "physicalType": "number",
+                "scale": 3,
+                "precision": 9
+              },
+              "destination": {
+                "name": "RN_1_PLUVIO_1",
+                "physicalType": "double"
+              }
+            },
+            {
+              "source": {
+                "name": "RN_1_PLUVIO_2",
+                "type": "Double",
+                "physicalType": "number",
+                "scale": 3,
+                "precision": 9
+              },
+              "destination": {
+                "name": "RN_1_PLUVIO_2",
+                "physicalType": "double"
+              }
+            },
+            {
+              "source": {
+                "name": "RN_1_RIT",
+                "type": "Double",
+                "physicalType": "number",
+                "scale": 3,
+                "precision": 9
+              },
+              "destination": {
+                "name": "RN_1_RIT",
+                "physicalType": "double"
+              }
+            },
+            {
+              "source": {
+                "name": "PRECIP_PLUVIO_1_STATUS",
+                "type": "Double",
+                "physicalType": "number",
+                "scale": 3,
+                "precision": 9
+              },
+              "destination": {
+                "name": "PRECIP_PLUVIO_1_STATUS",
+                "physicalType": "double"
+              }
+            },
+            {
+              "source": {
+                "name": "PRECIP_PLUVIO_1_TOTAL",
+                "type": "Double",
+                "physicalType": "number",
+                "scale": 3,
+                "precision": 9
+              },
+              "destination": {
+                "name": "PRECIP_PLUVIO_1_TOTAL",
+                "physicalType": "double"
+              }
+            },
+            {
+              "source": {
+                "name": "PRECIP_PLUVIO_2_STATUS",
+                "type": "Double",
+                "physicalType": "number",
+                "scale": 3,
+                "precision": 9
+              },
+              "destination": {
+                "name": "PRECIP_PLUVIO_2_STATUS",
+                "physicalType": "double"
+              }
+            },
+            {
+              "source": {
+                "name": "PRECIP_PLUVIO_2_TOTAL",
+                "type": "Double",
+                "physicalType": "number",
+                "scale": 3,
+                "precision": 9
+              },
+              "destination": {
+                "name": "PRECIP_PLUVIO_2_TOTAL",
+                "physicalType": "double"
+              }
+            },
+            {
+              "source": {
+                "name": "PRECIP_RIT_STATUS",
+                "type": "Double",
+                "physicalType": "number",
+                "scale": 3,
+                "precision": 9
+              },
+              "destination": {
+                "name": "PRECIP_RIT_STATUS",
+                "physicalType": "double"
+              }
+            },
+            {
+              "source": {
+                "name": "PRECIP_RIT_TOTAL",
+                "type": "Double",
+                "physicalType": "number",
+                "scale": 3,
+                "precision": 9
+              },
+              "destination": {
+                "name": "PRECIP_RIT_TOTAL",
+                "physicalType": "double"
+              }
+            },
+            {
+              "source": {
+                "name": "PRECIP_RGT",
+                "type": "Double",
+                "physicalType": "number",
+                "scale": 3,
+                "precision": 9
+              },
+              "destination": {
+                "name": "PRECIP_RGT",
+                "physicalType": "double"
+              }
+            },
+            {
+              "source": {
+                "name": "RELATIVE_HUMIDITY_HOURLY_AVG",
+                "type": "Double",
+                "physicalType": "number",
+                "scale": 3,
+                "precision": 9
+              },
+              "destination": {
+                "name": "RELATIVE_HUMIDITY_HOURLY_AVG",
+                "physicalType": "double"
+              }
+            },
+            {
+              "source": {
+                "name": "SNOW_DEPTH",
+                "type": "Double",
+                "physicalType": "number",
+                "scale": 3,
+                "precision": 9
+              },
+              "destination": {
+                "name": "SNOW_DEPTH",
+                "physicalType": "double"
+              }
+            },
+            {
+              "source": {
+                "name": "SNOW_DEPTH_QUALITY",
+                "type": "Double",
+                "physicalType": "number",
+                "scale": 3,
+                "precision": 9
+              },
+              "destination": {
+                "name": "SNOW_DEPTH_QUALITY",
+                "physicalType": "double"
+              }
+            },
+            {
+              "source": {
+                "name": "SOLAR_RADIATION_CM3",
+                "type": "Double",
+                "physicalType": "number",
+                "scale": 3,
+                "precision": 9
+              },
+              "destination": {
+                "name": "SOLAR_RADIATION_CM3",
+                "physicalType": "double"
+              }
+            },
+            {
+              "source": {
+                "name": "SOLAR_RADIATION_LICOR",
+                "type": "Double",
+                "physicalType": "number",
+                "scale": 3,
+                "precision": 9
+              },
+              "destination": {
+                "name": "SOLAR_RADIATION_LICOR",
+                "physicalType": "double"
+              }
+            },
+            {
+              "source": {
+                "name": "SOLAR_SUPPLY_CURRENT",
+                "type": "Double",
+                "physicalType": "number",
+                "scale": 3,
+                "precision": 9
+              },
+              "destination": {
+                "name": "SOLAR_SUPPLY_CURRENT",
+                "physicalType": "double"
+              }
+            },
+            {
+              "source": {
+                "name": "SOLAR_SUPPLY_VOLTAGE",
+                "type": "Double",
+                "physicalType": "number",
+                "scale": 3,
+                "precision": 9
+              },
+              "destination": {
+                "name": "SOLAR_SUPPLY_VOLTAGE",
+                "physicalType": "double"
+              }
+            },
+            {
+              "source": {
+                "name": "TEMPERATURE_HOURLY_AVERAGE",
+                "type": "Double",
+                "physicalType": "number",
+                "scale": 3,
+                "precision": 9
+              },
+              "destination": {
+                "name": "TEMPERATURE_HOURLY_AVERAGE",
+                "physicalType": "double"
+              }
+            },
+            {
+              "source": {
+                "name": "WIND_SPEED_HOURLY_AVERAGE",
+                "type": "Double",
+                "physicalType": "number",
+                "scale": 3,
+                "precision": 9
+              },
+              "destination": {
+                "name": "WIND_SPEED_HOURLY_AVERAGE",
+                "physicalType": "double"
+              }
+            },
+            {
+              "source": {
+                "name": "WIND_DIRECTION_HOURLY_AVERAGE",
+                "type": "Double",
+                "physicalType": "number",
+                "scale": 3,
+                "precision": 9
+              },
+              "destination": {
+                "name": "WIND_DIRECTION_HOURLY_AVERAGE",
+                "physicalType": "double"
+              }
+            },
+            {
+              "source": {
+                "name": "WIND_SPEED_MAX_10_MINUTE",
+                "type": "Double",
+                "physicalType": "number",
+                "scale": 3,
+                "precision": 9
+              },
+              "destination": {
+                "name": "WIND_SPEED_MAX_10_MINUTE",
+                "physicalType": "double"
+              }
+            },
+            {
+              "source": {
+                "name": "WIND_GUST",
+                "type": "Double",
+                "physicalType": "number",
+                "scale": 3,
+                "precision": 9
+              },
+              "destination": {
+                "name": "WIND_GUST",
+                "physicalType": "double"
+              }
+            },
+            {
+              "source": {
+                "name": "ARCHIVED_IND",
+                "type": "String",
+                "physicalType": "varchar2",
+                "length": "1",
+                "unit": "BYTE"
+              },
+              "destination": {
+                "name": "ARCHIVED_IND",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "LAST_UPDATED_TIMESTAMP_MSEC",
+                "type": "Double",
+                "physicalType": "number",
+                "scale": 0,
+                "precision": 19
+              },
+              "destination": {
+                "name": "LAST_UPDATED_TIMESTAMP_MSEC",
+                "physicalType": "decimal",
+                "scale": 0,
+                "precision": 19
+              }
+            },
+            {
+              "source": {
+                "name": "CREATE_USER",
+                "type": "String",
+                "physicalType": "varchar2",
+                "length": "64",
+                "unit": "BYTE"
+              },
+              "destination": {
+                "name": "CREATE_USER",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "CREATE_DATE",
+                "type": "DateTime",
+                "physicalType": "date"
+              },
+              "destination": {
+                "name": "CREATE_DATE",
+                "physicalType": "timestamp"
+              }
+            },
+            {
+              "source": {
+                "name": "UPDATE_USER",
+                "type": "String",
+                "physicalType": "varchar2",
+                "length": "64",
+                "unit": "BYTE"
+              },
+              "destination": {
+                "name": "UPDATE_USER",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "UPDATE_DATE",
+                "type": "DateTime",
+                "physicalType": "date"
+              },
+              "destination": {
+                "name": "UPDATE_DATE",
+                "physicalType": "timestamp"
+              }
+            },
+            {
+              "source": {
+                "name": "WEATHER_TIMESTAMP",
+                "type": "DateTime",
+                "physicalType": "timestamp",
+                "scale": 6
+              },
+              "destination": {
+                "name": "WEATHER_TIMESTAMP",
+                "physicalType": "timestamp"
+              }
+            },
+            {
+              "source": {
+                "name": "LAST_UPDATED_TIMESTAMP",
+                "type": "DateTime",
+                "physicalType": "timestamp",
+                "scale": 6
+              },
+              "destination": {
+                "name": "LAST_UPDATED_TIMESTAMP",
+                "physicalType": "timestamp"
+              }
+            }
+          ]
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "6d329f07-5f06-4684-8de4-a858c3f856a8",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "APP_WF1_WEATHER",
+            "table": "DAILY_WEATHER_MEAS_HIST"
+          },
+          "changeDataSettings": {
+            "readMethod": "SnapshotPlusIncremental",
+            "columns": [
+              {
+                "name": "LAST_UPDATED_TIMESTAMP_MSEC",
+                "type": "Decimal",
+                "physicalType": "NUMBER"
+              }
+            ],
+            "nullWatermarkBehavior": "Skip"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "upsertSettings": {
+            "keys": [
+              "DAILY_WEATHER_MEAS_HIST_GUID"
+            ]
+          },
+          "writeBehavior": "Upsert",
+          "datasetSettings": {
+            "schema": "dbo",
+            "table": "DAILY_WEATHER_MEAS_HIST"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator",
+          "mappings": [
+            {
+              "source": {
+                "name": "DAILY_WEATHER_MEAS_HIST_GUID",
+                "type": "Byte[]",
+                "physicalType": "raw"
+              },
+              "destination": {
+                "name": "DAILY_WEATHER_MEAS_HIST_GUID",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "WEATHER_STATION_GUID",
+                "type": "Byte[]",
+                "physicalType": "raw"
+              },
+              "destination": {
+                "name": "WEATHER_STATION_GUID",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "WEATHER_TIMESTAMP_MSEC",
+                "type": "Double",
+                "physicalType": "number",
+                "scale": 0,
+                "precision": 19
+              },
+              "destination": {
+                "name": "WEATHER_TIMESTAMP_MSEC",
+                "physicalType": "decimal",
+                "scale": 0,
+                "precision": 19
+              }
+            },
+            {
+              "source": {
+                "name": "DAILY_MEASUREMENT_TYPE_CODE",
+                "type": "String",
+                "physicalType": "varchar2",
+                "length": "10",
+                "unit": "BYTE"
+              },
+              "destination": {
+                "name": "DAILY_MEASUREMENT_TYPE_CODE",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "TEMPERATURE",
+                "type": "Double",
+                "physicalType": "number",
+                "scale": 3,
+                "precision": 9
+              },
+              "destination": {
+                "name": "TEMPERATURE",
+                "physicalType": "double"
+              }
+            },
+            {
+              "source": {
+                "name": "TEMPERATURE_MIN",
+                "type": "Double",
+                "physicalType": "number",
+                "scale": 3,
+                "precision": 9
+              },
+              "destination": {
+                "name": "TEMPERATURE_MIN",
+                "physicalType": "double"
+              }
+            },
+            {
+              "source": {
+                "name": "TEMPERATURE_MAX",
+                "type": "Double",
+                "physicalType": "number",
+                "scale": 3,
+                "precision": 9
+              },
+              "destination": {
+                "name": "TEMPERATURE_MAX",
+                "physicalType": "double"
+              }
+            },
+            {
+              "source": {
+                "name": "RELATIVE_HUMIDITY",
+                "type": "Double",
+                "physicalType": "number",
+                "scale": 3,
+                "precision": 9
+              },
+              "destination": {
+                "name": "RELATIVE_HUMIDITY",
+                "physicalType": "double"
+              }
+            },
+            {
+              "source": {
+                "name": "RELATIVE_HUMIDITY_MAX",
+                "type": "Double",
+                "physicalType": "number",
+                "scale": 3,
+                "precision": 9
+              },
+              "destination": {
+                "name": "RELATIVE_HUMIDITY_MAX",
+                "physicalType": "double"
+              }
+            },
+            {
+              "source": {
+                "name": "RELATIVE_HUMIDITY_MIN",
+                "type": "Double",
+                "physicalType": "number",
+                "scale": 3,
+                "precision": 9
+              },
+              "destination": {
+                "name": "RELATIVE_HUMIDITY_MIN",
+                "physicalType": "double"
+              }
+            },
+            {
+              "source": {
+                "name": "PRECIPITATION",
+                "type": "Double",
+                "physicalType": "number",
+                "scale": 3,
+                "precision": 9
+              },
+              "destination": {
+                "name": "PRECIPITATION",
+                "physicalType": "double"
+              }
+            },
+            {
+              "source": {
+                "name": "WIND_DIRECTION_DEGREES",
+                "type": "Double",
+                "physicalType": "number",
+                "scale": 3,
+                "precision": 9
+              },
+              "destination": {
+                "name": "WIND_DIRECTION_DEGREES",
+                "physicalType": "double"
+              }
+            },
+            {
+              "source": {
+                "name": "WIND_SPEED",
+                "type": "Double",
+                "physicalType": "number",
+                "scale": 3,
+                "precision": 9
+              },
+              "destination": {
+                "name": "WIND_SPEED",
+                "physicalType": "double"
+              }
+            },
+            {
+              "source": {
+                "name": "ADJUSTED_WIND_SPEED",
+                "type": "Double",
+                "physicalType": "number",
+                "scale": 3,
+                "precision": 9
+              },
+              "destination": {
+                "name": "ADJUSTED_WIND_SPEED",
+                "physicalType": "double"
+              }
+            },
+            {
+              "source": {
+                "name": "DAILY_SEVERITY_RATING",
+                "type": "Double",
+                "physicalType": "number",
+                "scale": 3,
+                "precision": 9
+              },
+              "destination": {
+                "name": "DAILY_SEVERITY_RATING",
+                "physicalType": "double"
+              }
+            },
+            {
+              "source": {
+                "name": "DROUGHT_CODE",
+                "type": "Double",
+                "physicalType": "number",
+                "scale": 3,
+                "precision": 9
+              },
+              "destination": {
+                "name": "DROUGHT_CODE",
+                "physicalType": "double"
+              }
+            },
+            {
+              "source": {
+                "name": "DUFF_MOISTURE_CODE",
+                "type": "Double",
+                "physicalType": "number",
+                "scale": 3,
+                "precision": 9
+              },
+              "destination": {
+                "name": "DUFF_MOISTURE_CODE",
+                "physicalType": "double"
+              }
+            },
+            {
+              "source": {
+                "name": "FINE_FUEL_MOISTURE_CODE",
+                "type": "Double",
+                "physicalType": "number",
+                "scale": 3,
+                "precision": 9
+              },
+              "destination": {
+                "name": "FINE_FUEL_MOISTURE_CODE",
+                "physicalType": "double"
+              }
+            },
+            {
+              "source": {
+                "name": "GRASSLAND_CURING",
+                "type": "Double",
+                "physicalType": "number",
+                "scale": 3,
+                "precision": 9
+              },
+              "destination": {
+                "name": "GRASSLAND_CURING",
+                "physicalType": "double"
+              }
+            },
+            {
+              "source": {
+                "name": "BUILD_UP_INDEX",
+                "type": "Double",
+                "physicalType": "number",
+                "scale": 3,
+                "precision": 9
+              },
+              "destination": {
+                "name": "BUILD_UP_INDEX",
+                "physicalType": "double"
+              }
+            },
+            {
+              "source": {
+                "name": "DANGER_FOREST_INDEX",
+                "type": "Double",
+                "physicalType": "number",
+                "scale": 0,
+                "precision": 10
+              },
+              "destination": {
+                "name": "DANGER_FOREST_INDEX",
+                "physicalType": "long"
+              }
+            },
+            {
+              "source": {
+                "name": "DANGER_GRASSLAND_INDEX",
+                "type": "Double",
+                "physicalType": "number",
+                "scale": 0,
+                "precision": 10
+              },
+              "destination": {
+                "name": "DANGER_GRASSLAND_INDEX",
+                "physicalType": "long"
+              }
+            },
+            {
+              "source": {
+                "name": "DANGER_SCRUB_INDEX",
+                "type": "Double",
+                "physicalType": "number",
+                "scale": 0,
+                "precision": 10
+              },
+              "destination": {
+                "name": "DANGER_SCRUB_INDEX",
+                "physicalType": "long"
+              }
+            },
+            {
+              "source": {
+                "name": "FIRE_WEATHER_INDEX",
+                "type": "Double",
+                "physicalType": "number",
+                "scale": 3,
+                "precision": 9
+              },
+              "destination": {
+                "name": "FIRE_WEATHER_INDEX",
+                "physicalType": "double"
+              }
+            },
+            {
+              "source": {
+                "name": "INITIAL_SPREAD_INDEX",
+                "type": "Double",
+                "physicalType": "number",
+                "scale": 3,
+                "precision": 9
+              },
+              "destination": {
+                "name": "INITIAL_SPREAD_INDEX",
+                "physicalType": "double"
+              }
+            },
+            {
+              "source": {
+                "name": "MISSING_HOURLY_DATA_IND",
+                "type": "String",
+                "physicalType": "varchar2",
+                "length": "1",
+                "unit": "BYTE"
+              },
+              "destination": {
+                "name": "MISSING_HOURLY_DATA_IND",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "OBSERVATION_VALID_IND",
+                "type": "String",
+                "physicalType": "varchar2",
+                "length": "1",
+                "unit": "BYTE"
+              },
+              "destination": {
+                "name": "OBSERVATION_VALID_IND",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "OBSERVATION_VALID_COMMENT",
+                "type": "String",
+                "physicalType": "varchar2",
+                "length": "500",
+                "unit": "BYTE"
+              },
+              "destination": {
+                "name": "OBSERVATION_VALID_COMMENT",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "ARCHIVED_IND",
+                "type": "String",
+                "physicalType": "varchar2",
+                "length": "1",
+                "unit": "BYTE"
+              },
+              "destination": {
+                "name": "ARCHIVED_IND",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "LAST_UPDATED_TIMESTAMP_MSEC",
+                "type": "Double",
+                "physicalType": "number",
+                "scale": 0,
+                "precision": 19
+              },
+              "destination": {
+                "name": "LAST_UPDATED_TIMESTAMP_MSEC",
+                "physicalType": "decimal",
+                "scale": 0,
+                "precision": 19
+              }
+            },
+            {
+              "source": {
+                "name": "CREATE_USER",
+                "type": "String",
+                "physicalType": "varchar2",
+                "length": "64",
+                "unit": "BYTE"
+              },
+              "destination": {
+                "name": "CREATE_USER",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "CREATE_DATE",
+                "type": "DateTime",
+                "physicalType": "date"
+              },
+              "destination": {
+                "name": "CREATE_DATE",
+                "physicalType": "timestamp"
+              }
+            },
+            {
+              "source": {
+                "name": "UPDATE_USER",
+                "type": "String",
+                "physicalType": "varchar2",
+                "length": "64",
+                "unit": "BYTE"
+              },
+              "destination": {
+                "name": "UPDATE_USER",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "UPDATE_DATE",
+                "type": "DateTime",
+                "physicalType": "date"
+              },
+              "destination": {
+                "name": "UPDATE_DATE",
+                "physicalType": "timestamp"
+              }
+            },
+            {
+              "source": {
+                "name": "WEATHER_TIMESTAMP",
+                "type": "DateTime",
+                "physicalType": "timestamp",
+                "scale": 6
+              },
+              "destination": {
+                "name": "WEATHER_TIMESTAMP",
+                "physicalType": "timestamp"
+              }
+            },
+            {
+              "source": {
+                "name": "LAST_UPDATED_TIMESTAMP",
+                "type": "DateTime",
+                "physicalType": "timestamp",
+                "scale": 6
+              },
+              "destination": {
+                "name": "LAST_UPDATED_TIMESTAMP",
+                "physicalType": "timestamp"
+              }
+            }
+          ]
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "7f6f2769-31e7-4b44-93bf-0a934eaf596b",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "schema": "APP_WF1_WEATHER",
+            "table": "HOURLY_WEATHER_MEAS_HIST"
+          },
+          "changeDataSettings": {
+            "readMethod": "SnapshotPlusIncremental",
+            "columns": [
+              {
+                "name": "LAST_UPDATED_TIMESTAMP_MSEC",
+                "type": "Decimal",
+                "physicalType": "NUMBER"
+              }
+            ],
+            "nullWatermarkBehavior": "Skip"
+          },
+          "partitionSettings": {
+            "partitionOption": "None"
+          }
+        },
+        "destination": {
+          "upsertSettings": {
+            "keys": [
+              "HOURLY_WEATHER_MEAS_HIST_GUID"
+            ]
+          },
+          "writeBehavior": "Upsert",
+          "datasetSettings": {
+            "schema": "dbo",
+            "table": "HOURLY_WEATHER_MEAS_HIST"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator",
+          "mappings": [
+            {
+              "source": {
+                "name": "HOURLY_WEATHER_MEAS_HIST_GUID",
+                "type": "Byte[]",
+                "physicalType": "raw"
+              },
+              "destination": {
+                "name": "HOURLY_WEATHER_MEAS_HIST_GUID",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "WEATHER_STATION_GUID",
+                "type": "Byte[]",
+                "physicalType": "raw"
+              },
+              "destination": {
+                "name": "WEATHER_STATION_GUID",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "WEATHER_TIMESTAMP_MSEC",
+                "type": "Double",
+                "physicalType": "number",
+                "scale": 0,
+                "precision": 19
+              },
+              "destination": {
+                "name": "WEATHER_TIMESTAMP_MSEC",
+                "physicalType": "decimal",
+                "scale": 0,
+                "precision": 19
+              }
+            },
+            {
+              "source": {
+                "name": "HOURLY_MEASUREMENT_TYPE_CODE",
+                "type": "String",
+                "physicalType": "varchar2",
+                "length": "10",
+                "unit": "BYTE"
+              },
+              "destination": {
+                "name": "HOURLY_MEASUREMENT_TYPE_CODE",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "TEMPERATURE",
+                "type": "Double",
+                "physicalType": "number",
+                "scale": 3,
+                "precision": 9
+              },
+              "destination": {
+                "name": "TEMPERATURE",
+                "physicalType": "double"
+              }
+            },
+            {
+              "source": {
+                "name": "BAROMETRIC_PRESSURE",
+                "type": "Double",
+                "physicalType": "number",
+                "scale": 3,
+                "precision": 9
+              },
+              "destination": {
+                "name": "BAROMETRIC_PRESSURE",
+                "physicalType": "double"
+              }
+            },
+            {
+              "source": {
+                "name": "RELATIVE_HUMIDITY",
+                "type": "Double",
+                "physicalType": "number",
+                "scale": 3,
+                "precision": 9
+              },
+              "destination": {
+                "name": "RELATIVE_HUMIDITY",
+                "physicalType": "double"
+              }
+            },
+            {
+              "source": {
+                "name": "PRECIPITATION",
+                "type": "Double",
+                "physicalType": "number",
+                "scale": 3,
+                "precision": 9
+              },
+              "destination": {
+                "name": "PRECIPITATION",
+                "physicalType": "double"
+              }
+            },
+            {
+              "source": {
+                "name": "WIND_DIRECTION_DEGREES",
+                "type": "Double",
+                "physicalType": "number",
+                "scale": 3,
+                "precision": 9
+              },
+              "destination": {
+                "name": "WIND_DIRECTION_DEGREES",
+                "physicalType": "double"
+              }
+            },
+            {
+              "source": {
+                "name": "WIND_SPEED",
+                "type": "Double",
+                "physicalType": "number",
+                "scale": 3,
+                "precision": 9
+              },
+              "destination": {
+                "name": "WIND_SPEED",
+                "physicalType": "double"
+              }
+            },
+            {
+              "source": {
+                "name": "ADJUSTED_WIND_SPEED",
+                "type": "Double",
+                "physicalType": "number",
+                "scale": 3,
+                "precision": 9
+              },
+              "destination": {
+                "name": "ADJUSTED_WIND_SPEED",
+                "physicalType": "double"
+              }
+            },
+            {
+              "source": {
+                "name": "FINE_FUEL_MOISTURE_CODE",
+                "type": "Double",
+                "physicalType": "number",
+                "scale": 3,
+                "precision": 9
+              },
+              "destination": {
+                "name": "FINE_FUEL_MOISTURE_CODE",
+                "physicalType": "double"
+              }
+            },
+            {
+              "source": {
+                "name": "FIRE_WEATHER_INDEX",
+                "type": "Double",
+                "physicalType": "number",
+                "scale": 3,
+                "precision": 9
+              },
+              "destination": {
+                "name": "FIRE_WEATHER_INDEX",
+                "physicalType": "double"
+              }
+            },
+            {
+              "source": {
+                "name": "INITIAL_SPREAD_INDEX",
+                "type": "Double",
+                "physicalType": "number",
+                "scale": 3,
+                "precision": 9
+              },
+              "destination": {
+                "name": "INITIAL_SPREAD_INDEX",
+                "physicalType": "double"
+              }
+            },
+            {
+              "source": {
+                "name": "OBSERVATION_VALID_IND",
+                "type": "String",
+                "physicalType": "varchar2",
+                "length": "1",
+                "unit": "BYTE"
+              },
+              "destination": {
+                "name": "OBSERVATION_VALID_IND",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "OBSERVATION_VALID_COMMENT",
+                "type": "String",
+                "physicalType": "varchar2",
+                "length": "500",
+                "unit": "BYTE"
+              },
+              "destination": {
+                "name": "OBSERVATION_VALID_COMMENT",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "ARCHIVED_IND",
+                "type": "String",
+                "physicalType": "varchar2",
+                "length": "1",
+                "unit": "BYTE"
+              },
+              "destination": {
+                "name": "ARCHIVED_IND",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "LAST_UPDATED_TIMESTAMP_MSEC",
+                "type": "Double",
+                "physicalType": "number",
+                "scale": 0,
+                "precision": 19
+              },
+              "destination": {
+                "name": "LAST_UPDATED_TIMESTAMP_MSEC",
+                "physicalType": "decimal",
+                "scale": 0,
+                "precision": 19
+              }
+            },
+            {
+              "source": {
+                "name": "CREATE_USER",
+                "type": "String",
+                "physicalType": "varchar2",
+                "length": "64",
+                "unit": "BYTE"
+              },
+              "destination": {
+                "name": "CREATE_USER",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "CREATE_DATE",
+                "type": "DateTime",
+                "physicalType": "date"
+              },
+              "destination": {
+                "name": "CREATE_DATE",
+                "physicalType": "timestamp"
+              }
+            },
+            {
+              "source": {
+                "name": "UPDATE_USER",
+                "type": "String",
+                "physicalType": "varchar2",
+                "length": "64",
+                "unit": "BYTE"
+              },
+              "destination": {
+                "name": "UPDATE_USER",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "UPDATE_DATE",
+                "type": "DateTime",
+                "physicalType": "date"
+              },
+              "destination": {
+                "name": "UPDATE_DATE",
+                "physicalType": "timestamp"
+              }
+            },
+            {
+              "source": {
+                "name": "WEATHER_TIMESTAMP",
+                "type": "DateTime",
+                "physicalType": "timestamp",
+                "scale": 6
+              },
+              "destination": {
+                "name": "WEATHER_TIMESTAMP",
+                "physicalType": "timestamp"
+              }
+            },
+            {
+              "source": {
+                "name": "LAST_UPDATED_TIMESTAMP",
+                "type": "DateTime",
+                "physicalType": "timestamp",
+                "scale": 6
+              },
+              "destination": {
+                "name": "LAST_UPDATED_TIMESTAMP",
+                "physicalType": "timestamp"
+              }
+            },
+            {
+              "source": {
+                "name": "SOIL_MOISTURE_PROBE_1",
+                "type": "Double",
+                "physicalType": "number",
+                "scale": 3,
+                "precision": 9
+              },
+              "destination": {
+                "name": "SOIL_MOISTURE_PROBE_1",
+                "physicalType": "double"
+              }
+            },
+            {
+              "source": {
+                "name": "SOIL_TEMPERATURE_PROBE_1",
+                "type": "Double",
+                "physicalType": "number",
+                "scale": 3,
+                "precision": 9
+              },
+              "destination": {
+                "name": "SOIL_TEMPERATURE_PROBE_1",
+                "physicalType": "double"
+              }
+            },
+            {
+              "source": {
+                "name": "SOIL_MOISTURE_PROBE_2",
+                "type": "Double",
+                "physicalType": "number",
+                "scale": 3,
+                "precision": 9
+              },
+              "destination": {
+                "name": "SOIL_MOISTURE_PROBE_2",
+                "physicalType": "double"
+              }
+            },
+            {
+              "source": {
+                "name": "SOIL_TEMPERATURE_PROBE_2",
+                "type": "Double",
+                "physicalType": "number",
+                "scale": 3,
+                "precision": 9
+              },
+              "destination": {
+                "name": "SOIL_TEMPERATURE_PROBE_2",
+                "physicalType": "double"
+              }
+            },
+            {
+              "source": {
+                "name": "SOIL_MOISTURE_PROBE_3",
+                "type": "Double",
+                "physicalType": "number",
+                "scale": 3,
+                "precision": 9
+              },
+              "destination": {
+                "name": "SOIL_MOISTURE_PROBE_3",
+                "physicalType": "double"
+              }
+            },
+            {
+              "source": {
+                "name": "SOIL_TEMPERATURE_PROBE_3",
+                "type": "Double",
+                "physicalType": "number",
+                "scale": 3,
+                "precision": 9
+              },
+              "destination": {
+                "name": "SOIL_TEMPERATURE_PROBE_3",
+                "physicalType": "double"
+              }
+            }
+          ]
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    }
+  ]
+}
