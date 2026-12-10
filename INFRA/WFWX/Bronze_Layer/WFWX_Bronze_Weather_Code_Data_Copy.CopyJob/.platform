@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "CopyJob",
+    "displayName": "WFWX_Bronze_Weather_Code_Data_Copy"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "02b28872-a86e-967e-4349-6bd47d7e0d8e"
+  }
+}
