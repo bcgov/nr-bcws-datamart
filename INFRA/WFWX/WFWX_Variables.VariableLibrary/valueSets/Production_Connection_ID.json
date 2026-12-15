@@ -1,0 +1,10 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/variableLibrary/definition/valueSet/1.0.0/schema.json",
+  "name": "Production_Connection_ID",
+  "variableOverrides": [
+    {
+      "name": "WFWX_Connection_Var",
+      "value": "38485cff-85d1-41d5-b4dc-783640b63155"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/variableLibrary/definition/valueSet/1.0.0/schema.json",
+  "name": "Delivery_Connection_ID",
+  "variableOverrides": [
+    {
+      "name": "WFORG_Connection_Var",
+      "value": "2dc2081b-f992-46c2-9868-2c8aa18efced"
+    }
+  ]
+}

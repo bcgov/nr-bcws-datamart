@@ -7,7 +7,10 @@
       "connectionSettings": {
         "type": "Oracle",
         "externalReferences": {
-          "connection": "19125855-6ea7-4acf-bdf8-6ddb76d6f4bb"
+          "connectionVariableLibrary": {
+            "variableName": "WFWX_Connection_Var",
+            "libraryName": "WFWX_Variables"
+          }
         }
       }
     },
@@ -64,7 +67,7 @@
           },
           "applyVOrder": false,
           "enableTimestampNtz": false,
-          "enableChangeDataFeed": false
+          "enableChangeDataFeed": true
         },
         "enableStaging": false,
         "translator": {
@@ -578,7 +581,7 @@
           },
           "applyVOrder": false,
           "enableTimestampNtz": false,
-          "enableChangeDataFeed": false
+          "enableChangeDataFeed": true
         },
         "enableStaging": false,
         "translator": {
@@ -1417,7 +1420,7 @@
           },
           "applyVOrder": false,
           "enableTimestampNtz": false,
-          "enableChangeDataFeed": false
+          "enableChangeDataFeed": true
         },
         "enableStaging": false,
         "translator": {
@@ -1615,7 +1618,7 @@
           },
           "applyVOrder": false,
           "enableTimestampNtz": false,
-          "enableChangeDataFeed": false
+          "enableChangeDataFeed": true
         },
         "enableStaging": false,
         "translator": {
@@ -1789,7 +1792,7 @@
           },
           "applyVOrder": false,
           "enableTimestampNtz": false,
-          "enableChangeDataFeed": false
+          "enableChangeDataFeed": true
         },
         "enableStaging": false,
         "translator": {
@@ -1939,7 +1942,7 @@
           },
           "applyVOrder": false,
           "enableTimestampNtz": false,
-          "enableChangeDataFeed": false
+          "enableChangeDataFeed": true
         },
         "enableStaging": false,
         "translator": {
@@ -2140,7 +2143,7 @@
           },
           "applyVOrder": false,
           "enableTimestampNtz": false,
-          "enableChangeDataFeed": false
+          "enableChangeDataFeed": true
         },
         "enableStaging": false,
         "translator": {
@@ -2286,7 +2289,7 @@
           },
           "applyVOrder": false,
           "enableTimestampNtz": false,
-          "enableChangeDataFeed": false
+          "enableChangeDataFeed": true
         },
         "enableStaging": false,
         "translator": {

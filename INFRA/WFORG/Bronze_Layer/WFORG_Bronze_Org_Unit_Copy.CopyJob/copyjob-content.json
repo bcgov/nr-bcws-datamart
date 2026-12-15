@@ -6,7 +6,10 @@
       "connectionSettings": {
         "type": "Oracle",
         "externalReferences": {
-          "connection": "c1f5dd3a-d68d-454e-a994-439f3d4cdb89"
+          "connectionVariableLibrary": {
+            "variableName": "WFORG_Connection_Var",
+            "libraryName": "WFORG_Variables"
+          }
         }
       }
     },

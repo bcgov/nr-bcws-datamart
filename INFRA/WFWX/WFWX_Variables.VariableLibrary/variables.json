@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/variableLibrary/definition/variables/1.0.0/schema.json",
+  "variables": [
+    {
+      "name": "WFWX_Connection_Var",
+      "note": "",
+      "type": "Guid",
+      "value": "19125855-6ea7-4acf-bdf8-6ddb76d6f4bb"
+    }
+  ]
+}

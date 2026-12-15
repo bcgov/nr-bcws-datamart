@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/variableLibrary/definition/variables/1.0.0/schema.json",
+  "variables": [
+    {
+      "name": "WFORG_Connection_Var",
+      "note": "",
+      "type": "Guid",
+      "value": "c1f5dd3a-d68d-454e-a994-439f3d4cdb89"
+    }
+  ]
+}
