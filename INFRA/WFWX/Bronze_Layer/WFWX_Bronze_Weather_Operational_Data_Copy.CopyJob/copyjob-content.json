@@ -1347,32 +1347,6 @@
                 "name": "SOIL_TEMPERATURE_PROBE_3",
                 "physicalType": "double"
               }
-            },
-            {
-              "source": {
-                "name": "ADJUSTED_WIND_SPEED_MAX_10_MINUTE",
-                "type": "Double",
-                "physicalType": "number",
-                "scale": 3,
-                "precision": 9
-              },
-              "destination": {
-                "name": "ADJUSTED_WIND_SPEED_MAX_10_MINUTE",
-                "physicalType": "double"
-              }
-            },
-            {
-              "source": {
-                "name": "ADJUSTED_WIND_GUST",
-                "type": "Double",
-                "physicalType": "number",
-                "scale": 3,
-                "precision": 9
-              },
-              "destination": {
-                "name": "ADJUSTED_WIND_GUST",
-                "physicalType": "double"
-              }
             }
           ]
         },
