@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "VariableLibrary",
+    "displayName": "WFORG_Variables"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "2003e13e-927a-9912-425d-29767d8df0a1"
+  }
+}

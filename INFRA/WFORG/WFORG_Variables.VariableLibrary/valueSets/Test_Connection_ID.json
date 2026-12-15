@@ -1,0 +1,10 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/variableLibrary/definition/valueSet/1.0.0/schema.json",
+  "name": "Test_Connection_ID",
+  "variableOverrides": [
+    {
+      "name": "WFORG_Connection_Var",
+      "value": "56d54faf-2129-431f-8e25-4219d519f02a"
+    }
+  ]
+}

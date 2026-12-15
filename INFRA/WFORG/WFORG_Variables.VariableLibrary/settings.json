@@ -1,0 +1,9 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/variableLibrary/definition/settings/1.0.0/schema.json",
+  "valueSetsOrder": [
+    "Integration_Connection_ID",
+    "Delivery_Connection_ID",
+    "Test_Connection_ID",
+    "Production_Connection_ID"
+  ]
+}
